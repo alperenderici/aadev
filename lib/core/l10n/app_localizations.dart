@@ -155,6 +155,11 @@ class AppLocalizations {
       'exp_caproll_desc':
           'A private photo-sharing platform for weddings and special events. Guests scan a QR code and upload photos to a locked gallery that is revealed simultaneously to all participants at a host-chosen moment.',
 
+      // json_studio
+      'exp_json_studio_title': 'json_studio',
+      'exp_json_studio_desc':
+          'An open-source JSON editor package for Flutter, published on pub.dev. Tree and text views in one widget with inline editing, search (regex supported), code folding and precise bracket error marks. Uses its own parser, so error positions are reliable on Flutter Web too. Works on web, mobile and desktop, with a live demo.',
+
       // Mixory
       'exp_mixory_title': 'Mixory',
       'exp_mixory_desc':
@@ -322,6 +327,11 @@ class AppLocalizations {
       'exp_caproll_title': 'Caproll',
       'exp_caproll_desc':
           'Düğün ve özel etkinlikler için gizli fotoğraf paylaşım platformu. Misafirler QR kod okutup galeriye fotoğraf yükler; host\'un belirlediği anda tüm katılımcılara aynı anda açılır.',
+
+      // json_studio
+      'exp_json_studio_title': 'json_studio',
+      'exp_json_studio_desc':
+          'Flutter için pub.dev\'de yayınlanan açık kaynak JSON editör paketi. Tek widget\'ta ağaç ve metin görünümü; satır içi düzenleme, arama (regex destekli), kod katlama ve hatalı parantezlerin tam konumunu işaretleme. Kendi parser\'ını kullandığı için hata konumları Flutter Web\'de de güvenilir. Web, mobil ve masaüstünde çalışır, canlı demosu var.',
 
       // Mixory
       'exp_mixory_title': 'Mixory',

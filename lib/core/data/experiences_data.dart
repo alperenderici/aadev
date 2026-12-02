@@ -6,6 +6,21 @@ class ExperiencesData {
   ExperiencesData._();
 
   static final List<ExperienceModel> experiences = [
+    // 0. json_studio - open source Flutter package
+    ExperienceModel(
+      id: 'json_studio',
+      titleKey: 'exp_json_studio_title',
+      descriptionKey: 'exp_json_studio_desc',
+      companyName: 'Open Source · pub.dev',
+      screenshot: AssetPaths.jsonStudioTree,
+      additionalScreenshot: AssetPaths.jsonStudioText,
+      technologies: ['Flutter', 'Dart', 'Web', 'Open Source', 'pub.dev'],
+      startDate: DateTime(2026, 12),
+      isCurrent: true,
+      liveUrl: 'https://pub.dev/packages/json_studio',
+      githubUrl: 'https://github.com/alperenderici/json_studio',
+    ),
+
     // 1. Mixory
     ExperienceModel(
       id: 'mixory',
