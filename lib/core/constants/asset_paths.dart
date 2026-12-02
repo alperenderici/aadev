@@ -43,8 +43,6 @@ class AssetPaths {
   static const String mixoryLogo = 'assets/screenshots/mixory_logo.png';
   static const String jsonStudioTree =
       'assets/screenshots/json_studio_tree.png';
-  static const String jsonStudioText =
-      'assets/screenshots/json_studio_text.png';
   static const String fildisiAtelierLogo =
       'assets/screenshots/fildisiatelier_logo.png';
 

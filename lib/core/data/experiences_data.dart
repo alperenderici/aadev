@@ -13,12 +13,10 @@ class ExperiencesData {
       descriptionKey: 'exp_json_studio_desc',
       companyName: 'Open Source · pub.dev',
       screenshot: AssetPaths.jsonStudioTree,
-      additionalScreenshot: AssetPaths.jsonStudioText,
       technologies: ['Flutter', 'Dart', 'Web', 'Open Source', 'pub.dev'],
       startDate: DateTime(2026, 12),
-      isCurrent: true,
+      isCurrent: false,
       liveUrl: 'https://pub.dev/packages/json_studio',
-      githubUrl: 'https://github.com/alperenderici/json_studio',
     ),
 
     // 1. Mixory

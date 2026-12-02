@@ -158,7 +158,7 @@ class AppLocalizations {
       // json_studio
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':
-          'An open-source JSON editor package for Flutter, published on pub.dev. Tree and text views in one widget with inline editing, search (regex supported), code folding and precise bracket error marks. Uses its own parser, so error positions are reliable on Flutter Web too. Works on web, mobile and desktop, with a live demo.',
+          'An open-source JSON editor package for Flutter, published on pub.dev. Tree and text views, search, code folding and precise bracket error marks. Works on web, mobile and desktop.',
 
       // Mixory
       'exp_mixory_title': 'Mixory',
@@ -331,7 +331,7 @@ class AppLocalizations {
       // json_studio
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':
-          'Flutter için pub.dev\'de yayınlanan açık kaynak JSON editör paketi. Tek widget\'ta ağaç ve metin görünümü; satır içi düzenleme, arama (regex destekli), kod katlama ve hatalı parantezlerin tam konumunu işaretleme. Kendi parser\'ını kullandığı için hata konumları Flutter Web\'de de güvenilir. Web, mobil ve masaüstünde çalışır, canlı demosu var.',
+          'Flutter için pub.dev\'de yayınlanan açık kaynak JSON editör paketi. Ağaç ve metin görünümü, arama, kod katlama ve hatalı parantez işaretleme. Web, mobil ve masaüstünde çalışır.',
 
       // Mixory
       'exp_mixory_title': 'Mixory',
