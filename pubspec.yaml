@@ -60,6 +60,7 @@ flutter:
 
     # Screenshots
     - assets/screenshots/
+    - assets/screenshots/products/
 
     # Certificates
     - assets/certificates/

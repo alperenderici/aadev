@@ -35,11 +35,20 @@
         ]
       },
       {
-        "source": "**/*.@(js|css|woff|woff2|ttf|eot)",
+        "source": "**/*.@(css|woff|woff2|ttf|eot)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "**/*.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       },

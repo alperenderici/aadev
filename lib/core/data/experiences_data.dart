@@ -6,6 +6,17 @@ class ExperiencesData {
   ExperiencesData._();
 
   static final List<ExperienceModel> experiences = [
+    // Parkflick - in development
+    ExperienceModel(
+      id: 'parkflick',
+      titleKey: 'exp_parkflick_title',
+      descriptionKey: 'exp_parkflick_desc',
+      companyName: 'Personal Project · iOS',
+      screenshot: AssetPaths.parkflickIcon,
+      technologies: ['Flutter', 'iOS', 'CarPlay', 'Riverpod', 'Firebase'],
+      isOngoing: true,
+    ),
+
     // 0. json_studio - open source Flutter package
     ExperienceModel(
       id: 'json_studio',
@@ -177,38 +188,21 @@ class ExperiencesData {
       isCurrent: false,
     ),
 
-    // 9. Akıllı Konum Teknolojileri - Kanguru
+    // Akıllı Konum Teknolojileri - Akıllı Ekip & Kanguru
     ExperienceModel(
-      id: 'kanguru',
-      titleKey: 'exp_kanguru_title',
-      descriptionKey: 'exp_kanguru_desc',
-      companyName: 'Akıllı Konum Teknolojileri',
-      companyLogo: AssetPaths.kanguruLogoScreenshot,
-      technologies: [
-        'Flutter (Riverpod + Hooks)',
-        'Supabase',
-        'Firebase',
-        'Figma',
-        'Repository Pattern',
-      ],
-      startDate: DateTime(2023, 6),
-      endDate: DateTime(2025, 6),
-      isCurrent: false,
-    ),
-
-    // 10. Akıllı Konum Teknolojileri - Akıllı Ekip
-    ExperienceModel(
-      id: 'akilli_ekip',
-      titleKey: 'exp_akilli_ekip_title',
-      descriptionKey: 'exp_akilli_ekip_desc',
+      id: 'akilli_konum',
+      titleKey: 'exp_akilli_konum_title',
+      descriptionKey: 'exp_akilli_konum_desc',
       companyName: 'Akıllı Konum Teknolojileri',
       companyLogo: AssetPaths.akilliekipLogoScreenshot,
+      additionalScreenshot: AssetPaths.kanguruLogoScreenshot,
       technologies: [
         'Flutter (Riverpod + Hooks)',
         'Supabase',
         'Firebase',
         'Figma',
         'Repository Pattern',
+        'Android MethodChannel',
       ],
       startDate: DateTime(2023, 6),
       endDate: DateTime(2025, 6),

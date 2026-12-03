@@ -17,6 +17,10 @@ class AppTheme {
   static const Color errorLight = Color(0xFFD32F2F);
   static const Color errorDark = Color(0xFFEF5350);
 
+  // Flutter brand blue, one shade per background for contrast
+  static const Color flutterBlueLight = Color(0xFF0175C2);
+  static const Color flutterBlueDark = Color(0xFF54C5F8);
+
   /// Light theme
   static ThemeData get lightTheme {
     final textTheme = GoogleFonts.interTextTheme();

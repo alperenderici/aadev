@@ -18,6 +18,9 @@ class ExperienceModel {
   final bool isCurrent;
   final bool isStopped;
 
+  /// Still being built; labelled "Ongoing" and listed without dates
+  final bool isOngoing;
+
   const ExperienceModel({
     required this.id,
     required this.titleKey,
@@ -34,6 +37,7 @@ class ExperienceModel {
     this.endDate,
     this.isCurrent = false,
     this.isStopped = false,
+    this.isOngoing = false,
   });
 
   String get duration {
