@@ -24,8 +24,43 @@ class SocialLinksSection extends StatelessWidget {
           SectionTitle(title: l10n.socialTitle, subtitle: l10n.socialSubtitle),
           const SizedBox(height: AppConstants.spacingXXL),
           _buildSocialLinks(context),
+          const SizedBox(height: AppConstants.spacingXXL),
+          _buildSidePages(context, l10n),
         ],
       ),
+    );
+  }
+
+  /// Visible doors to the pages otherwise reached only by URL or the logo
+  Widget _buildSidePages(BuildContext context, AppLocalizations l10n) {
+    return Column(
+      spacing: AppConstants.spacingM,
+      children: [
+        Text(
+          l10n.translate('side_pages_title'),
+          style: Theme.of(context).textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ),
+        Wrap(
+          spacing: AppConstants.spacingL,
+          runSpacing: AppConstants.spacingM,
+          alignment: WrapAlignment.center,
+          children: [
+            _SidePageCard(
+              route: '/35mm',
+              icon: Icons.camera_roll_outlined,
+              title: '35mm',
+              description: l10n.translate('side_pages_film_desc'),
+            ),
+            _SidePageCard(
+              route: '/generative-art',
+              icon: Icons.auto_awesome_outlined,
+              title: 'd_art',
+              description: l10n.translate('side_pages_art_desc'),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -194,5 +229,52 @@ class _SocialLinkButton extends HookWidget {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
+  }
+}
+
+/// Card that opens one of the site's own side pages
+class _SidePageCard extends StatelessWidget {
+  final String route;
+  final IconData icon;
+  final String title;
+  final String description;
+
+  const _SidePageCard({
+    required this.route,
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 360),
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppConstants.spacingL,
+            vertical: AppConstants.spacingS,
+          ),
+          leading: Icon(icon, size: 32, color: theme.colorScheme.secondary),
+          title: Text(
+            title,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          subtitle: Text(description),
+          trailing: const Icon(Icons.arrow_forward),
+          onTap: () {
+            AnalyticsService.logNavigation(route);
+            Navigator.of(context).pushNamed(route);
+          },
+        ),
+      ),
+    );
   }
 }

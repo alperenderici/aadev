@@ -1,6 +1,6 @@
 # Ali Alperen Derici
 
-> Freelance Flutter developer building cross-platform iOS, Android, and web applications. Computer Engineering graduate, based in Turkey, working remotely with clients worldwide since 2020.
+> Software developer and product engineer, Flutter specialist, building cross-platform iOS, Android, and web applications. Computer Engineering graduate, based in Turkey, working remotely with clients worldwide since 2020.
 
 Ali Alperen Derici specializes in Flutter/Dart app development: MVPs built from Figma designs, production-grade cross-platform apps, and Flutter web development. He works with Riverpod, Firebase, and Supabase, and takes on freelance and contract work directly or via Upwork.
 
@@ -11,7 +11,7 @@ Ali Alperen Derici specializes in Flutter/Dart app development: MVPs built from 
 - [WellNow](https://wellnowapp.com/): discover and book gyms, yoga, pilates, and spas with one tap. Built as part of [Geo Spor](https://geosportsgroup.com), alongside Fabrika Mensa (industrial tenant management) and Party Wizard (event planning).
 
 ## Experience
-- 2026–present: Opex Quality, Voyage, Maxx Royal, Akra — hotel operation management mobile and web apps with CRM (Flutter, GetX, MS SQL).
+- 2026–present: Opex — hotel operation, CRM and guest products (Flutter, GetX, MS SQL). Mobile: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside. Web: BackOffice, Biblos, Akra Loyalty, Yaşmak, a website chatbot widget. Also built the opex.app website (Next.js) and produced LinkedIn content.
 - 2025–present: Train One — fitness and wellness platform with workout tracking and nutrition planning (Flutter, Riverpod, Hooks, Supabase, Domain-Driven Design).
 - 2025: Upwork freelance — multiple app MVPs including social networking, news & politics, and lifestyle apps.
 - 2023–2025: Akıllı Konum Teknolojileri — Kanguru (child-tracking app for parents) and Akıllı Ekip (web platform for admins and managers).

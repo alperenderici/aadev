@@ -22,6 +22,7 @@ class AppLocalizations {
     'en': {
       // Navigation
       'nav_home': 'Home',
+      'nav_products': 'Products',
       'nav_about': 'About',
       'nav_experience': 'Experience',
       'nav_certificates': 'Certificates',
@@ -30,21 +31,51 @@ class AppLocalizations {
       // Hero Section
       'hero_greeting': 'Hi, I\'m',
       'hero_name': 'Ali Alperen Derici',
-      'hero_title': 'Flutter Developer',
+      'hero_title': 'Software Developer · Product Engineer',
       'hero_subtitle':
-          'Computer Engineering Graduate | Passionate about creating beautiful, performant mobile and web applications.',
+          "From idea to launch: I build robust products across mobile, web and cloud, with AI at the core of how I work. 5+ years of experience.",
       'hero_cta_contact': 'Get in Touch',
+      'hero_cta_products': 'See My Products',
+
+      // Featured products
+      'products_title': 'Featured Products',
+      'products_subtitle': 'Built and published by me',
+      'product_mixory_category': 'Audio · iOS',
+      'product_mixory_desc':
+          'Multitrack recorder and mixer with a native audio engine, AUv3 plugin hosting, Ableton Link and MIDI control.',
+      'product_analog_category': 'Photography · iOS & Android',
+      'product_analog_desc':
+          'Film photography companion: light meter, frame log, live film looks, negative scanner and darkroom timer.',
+      'product_rembetika_category': 'Music · iOS & Android',
+      'product_rembetika_desc':
+          'Tuner for traditional Rebetiko instruments with real-time pitch detection and a custom A4 reference.',
+      'product_json_category': 'Open source · Flutter package',
+      'product_json_desc':
+          'JSON editor for Flutter with tree and text views, search, code folding and precise bracket error marks.',
+      'geo_apps_title': 'Apps I Worked On at Geo Sports Group',
+      'geo_wellnow_desc':
+          'Discover and book gyms, yoga, pilates, spas and kids activities.',
+      'geo_party_desc':
+          'Plan birthdays, baby showers and parties from a single app.',
+      'geo_pink_desc':
+          'Member app for a ballet and pilates studio: class schedule and bookings.',
+      'geo_wou_desc':
+          'App for a fitness club and e-sports arena, with phone entry at the turnstile.',
 
       // About Section
       'about_title': 'About Me',
       'about_description':
-          'I\'m a passionate Flutter developer with expertise in building cross-platform mobile and web applications. I love creating elegant solutions to complex problems and am always eager to learn new technologies.',
+          "I'm a software developer and product engineer who takes ideas from first sketch to production. Flutter is my strongest tool, I also work with React, Next.js, Supabase and Firebase, and AI is part of my daily workflow.",
       'about_skills_title': 'Skills & Technologies',
 
       // Experience Section
       'experience_title': 'Experience & Projects',
       'experience_current': 'Current',
       'experience_stopped': 'Stopped',
+      'side_pages_title': 'Beyond the Code',
+      'side_pages_film_desc': 'My film photography archive',
+      'side_pages_art_desc': 'Interactive generative art',
+      'experience_ongoing': 'Ongoing',
       'experience_view_project': 'View Project',
       'experience_view_code': 'View Code',
       'experience_technologies': 'Technologies',
@@ -98,20 +129,18 @@ class AppLocalizations {
       'common_view_less': 'View Less',
 
       // Experiences
-      'exp_opex_title': 'Opex Quality, Voyage, Maxx Royal, Akra',
+      'exp_opex_title': 'Opex',
       'exp_opex_desc':
-          'Hotel operation management mobile and web applications with CRM. Renewed the web app myself with Next.js.',
+          "Hotel operation, CRM and guest products.\n\nMobile: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside.\nWeb: BackOffice, Biblos, Akra Loyalty, Yaşmak and a chatbot widget for websites.\n\nI also built the opex.app website with Next.js and produced the LinkedIn social media content.",
       'exp_upwork_title': 'Upwork',
       'exp_upwork_desc':
           'Developed several application MVPs. Such as Social Networking app, News & Politics, Lifestyle apps.',
       'exp_fitgo_title': 'Train One',
       'exp_fitgo_desc':
           'Developed a comprehensive fitness and wellness platform with features including workout tracking, nutrition planning, and social features.',
-      'exp_kanguru_title': 'Kanguru',
-      'exp_kanguru_desc': 'A child tracking mobile application for parents.',
-      'exp_akilli_ekip_title': 'Akıllı Ekip',
-      'exp_akilli_ekip_desc':
-          'Developed the web platform for admins and managers.',
+      'exp_akilli_konum_title': 'Akıllı Ekip & Kanguru',
+      'exp_akilli_konum_desc':
+          "Akıllı Ekip: built the web platform where admins and managers track their field teams, with real-time geofencing.\n\nKanguru Family Tracking (TÜBİTAK 1507): built the Flutter mobile app and web admin panel, with native Android sensor streaming over MethodChannel.",
       'exp_boly_title': 'Flutter Dev. - Boly',
       'exp_boly_desc': 'A volunteer team project application.',
       'exp_hygge_title': 'Hygge - Web App',
@@ -156,6 +185,11 @@ class AppLocalizations {
           'A private photo-sharing platform for weddings and special events. Guests scan a QR code and upload photos to a locked gallery that is revealed simultaneously to all participants at a host-chosen moment.',
 
       // json_studio
+      'building_title': 'Currently Building',
+      'exp_parkflick_title': 'Parkflick',
+      'exp_parkflick_desc':
+          'An iOS app in development to play your own playlists, media libraries and local videos on the CarPlay screen while parked.',
+
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':
           'An open-source JSON editor package for Flutter, published on pub.dev. Tree and text views, search, code folding and precise bracket error marks. Works on web, mobile and desktop.',
@@ -195,6 +229,7 @@ class AppLocalizations {
     'tr': {
       // Navigation
       'nav_home': 'Ana Sayfa',
+      'nav_products': 'Ürünler',
       'nav_about': 'Hakkımda',
       'nav_experience': 'Deneyim',
       'nav_certificates': 'Sertifikalar',
@@ -203,21 +238,51 @@ class AppLocalizations {
       // Hero Section
       'hero_greeting': 'Merhaba, Ben',
       'hero_name': 'Ali Alperen Derici',
-      'hero_title': 'Flutter Geliştirici',
+      'hero_title': 'Yazılım Geliştirici · Product Engineer',
       'hero_subtitle':
-          'Bilgisayar Mühendisliği Mezunu | Güzel ve performanslı mobil ve web uygulamaları oluşturma konusunda tutkulu',
+          "Fikirden yayına: mobil, web ve bulutta sağlam ürünler geliştiriyorum; AI çalışma şeklimin merkezinde. 5+ yıllık deneyim.",
       'hero_cta_contact': 'İletişime Geç',
+      'hero_cta_products': 'Ürünlerimi Gör',
+
+      // Featured products
+      'products_title': 'Öne Çıkan Ürünler',
+      'products_subtitle': 'Geliştirip yayınladığım ürünler',
+      'product_mixory_category': 'Ses · iOS',
+      'product_mixory_desc':
+          'Native ses motoru, AUv3 eklenti desteği, Ableton Link ve MIDI kontrolü olan çok kanallı kayıt ve miks uygulaması.',
+      'product_analog_category': 'Fotoğraf · iOS ve Android',
+      'product_analog_desc':
+          'Analog fotoğrafçılar için yardımcı: ışık ölçer, kare kaydı, canlı film görünümü, negatif tarayıcı ve karanlık oda zamanlayıcısı.',
+      'product_rembetika_category': 'Müzik · iOS ve Android',
+      'product_rembetika_desc':
+          'Geleneksel Rembetiko enstrümanları için gerçek zamanlı ses algılamalı, A4 referansı ayarlanabilen akort uygulaması.',
+      'product_json_category': 'Açık kaynak · Flutter paketi',
+      'product_json_desc':
+          'Ağaç ve metin görünümü, arama, kod katlama ve hassas parantez hatası işaretleri sunan Flutter JSON editörü.',
+      'geo_apps_title': 'Geo Sports Group\'ta Geliştirdiğim Uygulamalar',
+      'geo_wellnow_desc':
+          'Spor salonu, yoga, pilates, spa ve çocuk aktivitelerini keşfet ve rezerve et.',
+      'geo_party_desc':
+          'Doğum günü, baby shower ve partileri tek uygulamadan planla.',
+      'geo_pink_desc':
+          'Bale ve pilates stüdyosunun üye uygulaması: ders programı ve rezervasyon.',
+      'geo_wou_desc':
+          'Fitness salonu ve e-spor arenası kulübünün uygulaması; turnikeden telefonla giriş.',
 
       // About Section
       'about_title': 'Hakkımda',
       'about_description':
-          'Çapraz platform mobil ve web uygulamaları geliştirme konusunda uzman, tutkulu bir Flutter geliştiricisiyim. Karmaşık problemlere zarif çözümler üretmeyi seviyorum ve her zaman yeni teknolojiler öğrenmeye hevesliyim.',
+          "Fikirleri ilk taslaktan canlıya taşıyan bir yazılım geliştirici ve product engineer'ım. En güçlü olduğum araç Flutter; React, Next.js, Supabase ve Firebase ile de çalışıyorum ve AI günlük iş akışımın bir parçası.",
       'about_skills_title': 'Yetenekler & Teknolojiler',
 
       // Experience Section
       'experience_title': 'Deneyim & Projeler',
       'experience_current': 'Güncel',
       'experience_stopped': 'Durduruldu',
+      'side_pages_title': 'Kodun Ötesinde',
+      'side_pages_film_desc': 'Analog fotoğraf arşivim',
+      'side_pages_art_desc': 'Etkileşimli üretken sanat',
+      'experience_ongoing': 'Devam Ediyor',
       'experience_view_project': 'Projeyi Görüntüle',
       'experience_view_code': 'Kodu Görüntüle',
       'experience_technologies': 'Teknolojiler',
@@ -271,20 +336,18 @@ class AppLocalizations {
       'common_view_less': 'Daha Az',
 
       // Experiences
-      'exp_opex_title': 'Opex Quality, Voyage, Maxx Royal, Akra',
+      'exp_opex_title': 'Opex',
       'exp_opex_desc':
-          'Otel operasyon yönetimi mobil ve web uygulamaları, CRM. Web sitesini Next.js ile kendim yeniledim.',
+          "Otel operasyon, CRM ve misafir ürünleri.\n\nMobil: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside.\nWeb: BackOffice, Biblos, Akra Loyalty, Yaşmak ve web siteleri için chatbot widget'ı.\n\nAyrıca opex.app web sitesini Next.js ile geliştirdim ve LinkedIn sosyal medya paylaşımlarını ürettim.",
       'exp_upwork_title': 'Upwork',
       'exp_upwork_desc':
           'Birkaç uygulama MVP\'si geliştirdim. Sosyal Ağ uygulaması, Haber & Politika, Yaşam Tarzı uygulamaları gibi.',
       'exp_fitgo_title': 'Train One',
       'exp_fitgo_desc':
           'Antrenman takibi, beslenme planlaması ve sosyal özellikler içeren kapsamlı bir fitness ve wellness platformu geliştirdim.',
-      'exp_kanguru_title': 'Kanguru',
-      'exp_kanguru_desc': 'Ebeveynler için çocuk takip mobil uygulaması.',
-      'exp_akilli_ekip_title': 'Akıllı Ekip',
-      'exp_akilli_ekip_desc':
-          'Yöneticiler ve adminler için web platformu geliştirdim.',
+      'exp_akilli_konum_title': 'Akıllı Ekip & Kanguru',
+      'exp_akilli_konum_desc':
+          "Akıllı Ekip: yöneticilerin saha ekiplerini gerçek zamanlı bölge takibiyle izlediği web platformunu geliştirdim.\n\nKanguru Aile Takip (TÜBİTAK 1507): Flutter mobil uygulamasını ve web yönetim panelini geliştirdim; MethodChannel ile native Android sensör verisi aktarımını ekledim.",
       'exp_boly_title': 'Flutter Dev. - Boly',
       'exp_boly_desc': 'Gönüllü ekip projesi uygulaması.',
       'exp_hygge_title': 'Hygge - Web Uygulaması',
@@ -329,6 +392,11 @@ class AppLocalizations {
           'Düğün ve özel etkinlikler için gizli fotoğraf paylaşım platformu. Misafirler QR kod okutup galeriye fotoğraf yükler; host\'un belirlediği anda tüm katılımcılara aynı anda açılır.',
 
       // json_studio
+      'building_title': 'Şu An Geliştiriyorum',
+      'exp_parkflick_title': 'Parkflick',
+      'exp_parkflick_desc':
+          'Kendi oynatma listelerini, medya kütüphaneni ve yerel videolarını park halindeyken CarPlay ekranında oynatmak için geliştirdiğim iOS uygulaması.',
+
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':
           'Flutter için pub.dev\'de yayınlanan açık kaynak JSON editör paketi. Ağaç ve metin görünümü, arama, kod katlama ve hatalı parantez işaretleme. Web, mobil ve masaüstünde çalışır.',
@@ -373,6 +441,7 @@ class AppLocalizations {
 
   // Convenience getters
   String get navHome => translate('nav_home');
+  String get navProducts => translate('nav_products');
   String get navAbout => translate('nav_about');
   String get navExperience => translate('nav_experience');
   String get navCertificates => translate('nav_certificates');
@@ -383,6 +452,7 @@ class AppLocalizations {
   String get heroTitle => translate('hero_title');
   String get heroSubtitle => translate('hero_subtitle');
   String get heroCtaContact => translate('hero_cta_contact');
+  String get heroCtaProducts => translate('hero_cta_products');
 
   String get aboutTitle => translate('about_title');
   String get aboutDescription => translate('about_description');

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:aad/features/home/widgets/hero_section.dart';
+import 'package:aad/features/home/widgets/featured_products_section.dart';
 import 'package:aad/features/home/widgets/about_section.dart';
 import 'package:aad/features/home/widgets/upwork_service_section.dart';
 import 'package:aad/features/home/widgets/experience_section.dart';
@@ -23,6 +24,7 @@ class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
   final Map<String, GlobalKey> _sectionKeys = {
     'home': GlobalKey(),
+    'products': GlobalKey(),
     'about': GlobalKey(),
     'experience': GlobalKey(),
     'events': GlobalKey(),
@@ -54,7 +56,14 @@ class _HomePageState extends State<HomePage> {
                     key: _sectionKeys['home'],
                     child: HeroSection(
                       onContactPressed: () => _scrollToSection('contact'),
+                      onProductsPressed: () => _scrollToSection('products'),
                     ),
+                  ),
+
+                  // Featured Products
+                  Container(
+                    key: _sectionKeys['products'],
+                    child: const FeaturedProductsSection(),
                   ),
 
                   // About Section

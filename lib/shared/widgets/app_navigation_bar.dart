@@ -27,7 +27,8 @@ class _AppNavigationBarState extends ConsumerState<AppNavigationBar> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final isMobile = Responsive.isMobile(context);
+    // Six links need desktop width; narrower screens get the menu
+    final isCompact = !Responsive.isDesktop(context);
 
     return Container(
       height: 70,
@@ -74,10 +75,14 @@ class _AppNavigationBarState extends ConsumerState<AppNavigationBar> {
             const Spacer(),
 
             // Navigation items (desktop/tablet)
-            if (!isMobile) ...[
+            if (!isCompact) ...[
               _NavItem(
                 text: l10n.navHome,
                 onTap: () => widget.onNavigate?.call('home'),
+              ),
+              _NavItem(
+                text: l10n.navProducts,
+                onTap: () => widget.onNavigate?.call('products'),
               ),
               _NavItem(
                 text: l10n.navAbout,
@@ -131,7 +136,7 @@ class _AppNavigationBarState extends ConsumerState<AppNavigationBar> {
             ),
 
             // Mobile menu
-            if (isMobile) ...[
+            if (isCompact) ...[
               const SizedBox(width: AppConstants.spacingS),
               IconButton(
                 icon: const Icon(Icons.menu),
@@ -157,6 +162,13 @@ class _AppNavigationBarState extends ConsumerState<AppNavigationBar> {
               onTap: () {
                 Navigator.pop(context);
                 widget.onNavigate?.call('home');
+              },
+            ),
+            ListTile(
+              title: Text(l10n.navProducts),
+              onTap: () {
+                Navigator.pop(context);
+                widget.onNavigate?.call('products');
               },
             ),
             ListTile(

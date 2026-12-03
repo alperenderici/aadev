@@ -41,10 +41,29 @@ class AssetPaths {
       'assets/screenshots/rembatika_app_logo.png';
   static const String caprollLogo = 'assets/screenshots/caproll_icon.png';
   static const String mixoryLogo = 'assets/screenshots/mixory_logo.png';
+  static const String parkflickIcon = 'assets/screenshots/parkflick_icon.png';
   static const String jsonStudioTree =
       'assets/screenshots/json_studio_tree.png';
   static const String fildisiAtelierLogo =
       'assets/screenshots/fildisiatelier_logo.png';
+
+  // Featured product shots
+  static const String productMixory = 'assets/screenshots/products/mixory.jpg';
+  static const String productAnalogBuddy =
+      'assets/screenshots/products/analog_buddy.jpg';
+  static const String productRembetika =
+      'assets/screenshots/products/rembetika.jpg';
+  static const String productJsonStudio =
+      'assets/screenshots/products/json_studio.png';
+
+  // Geo Sports Group app icons
+  static const String geoWellNow =
+      'assets/screenshots/products/geo_wellnow.jpg';
+  static const String geoPartyWizard =
+      'assets/screenshots/products/geo_party_wizard.jpg';
+  static const String geoPinkPoint =
+      'assets/screenshots/products/geo_pink_point.jpg';
+  static const String geoWou = 'assets/screenshots/products/geo_wou.jpg';
 
   // Certificates
   static const String certificatesDir = 'assets/certificates/';

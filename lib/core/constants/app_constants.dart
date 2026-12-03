@@ -4,7 +4,8 @@ class AppConstants {
 
   // App Info
   static const String appName = 'Ali Alperen Derici';
-  static const String appTitle = 'Ali Alperen Derici - Flutter Developer';
+  static const String appTitle =
+      'Ali Alperen Derici - Software Developer & Product Engineer';
   static const String appDescription = 'Professional Portfolio Website';
 
   // Contact Info

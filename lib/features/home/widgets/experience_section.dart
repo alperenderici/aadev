@@ -212,7 +212,7 @@ class _ExperienceCard extends StatelessWidget {
                 ),
               ),
             ),
-            if (experience.isCurrent)
+            if (experience.isCurrent || experience.isOngoing)
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppConstants.spacingM,
@@ -223,7 +223,9 @@ class _ExperienceCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppConstants.radiusM),
                 ),
                 child: Text(
-                  l10n.experienceCurrent,
+                  experience.isOngoing
+                      ? l10n.translate('experience_ongoing')
+                      : l10n.experienceCurrent,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

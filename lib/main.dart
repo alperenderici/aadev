@@ -9,11 +9,13 @@ import 'package:aad/core/providers/theme_provider.dart';
 import 'package:aad/core/providers/locale_provider.dart';
 import 'package:aad/core/services/analytics_service.dart';
 import 'package:aad/features/home/pages/home_page.dart';
-import 'package:aad/features/generative_art/pages/generative_art_page.dart';
-import 'package:aad/features/film/data/film_rolls_data.dart';
-import 'package:aad/features/film/pages/film_gallery_page.dart';
-import 'package:aad/features/film/pages/film_roll_page.dart';
+import 'package:aad/shared/widgets/deferred_page.dart';
 import 'package:aad/firebase_options.dart';
+
+// Hidden pages: their code is only downloaded when someone opens them
+import 'package:aad/features/generative_art/pages/generative_art_page.dart'
+    deferred as generative_art;
+import 'package:aad/features/film/film_entry.dart' deferred as film;
 
 void main() async {
   // Ensure Flutter is initialized
@@ -62,8 +64,14 @@ class MyApp extends ConsumerWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => const SelectionArea(child: HomePage()),
-        '/generative-art': (context) => const GenerativeArtPage(),
-        '/35mm': (context) => const FilmGalleryPage(),
+        '/generative-art': (context) => DeferredPage(
+          load: generative_art.loadLibrary,
+          builder: (context) => generative_art.GenerativeArtPage(),
+        ),
+        '/35mm': (context) => DeferredPage(
+          load: film.loadLibrary,
+          builder: (context) => film.buildFilmPage(),
+        ),
       },
 
       // `/35mm/<roll-id>` is generated per roll so each contact sheet has its
@@ -77,12 +85,12 @@ class MyApp extends ConsumerWidget {
     if (!name.startsWith('/35mm/')) return null;
 
     final rollId = name.substring('/35mm/'.length);
-    final roll = FilmRollsData.byId(rollId);
-
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (context) =>
-          roll == null ? const FilmGalleryPage() : FilmRollPage(roll: roll),
+      builder: (context) => DeferredPage(
+        load: film.loadLibrary,
+        builder: (context) => film.buildFilmPage(rollId),
+      ),
     );
   }
 }
