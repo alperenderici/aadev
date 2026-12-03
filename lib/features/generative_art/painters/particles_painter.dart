@@ -25,6 +25,7 @@ class ParticlesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
     final paint = Paint()..style = PaintingStyle.fill;
 
     for (final particle in particles) {
@@ -111,10 +112,9 @@ class Particle {
     x += (vx + sin(time * 2 * pi + phase) * 0.1) * speedMultiplier;
     y += (vy + cos(time * 2 * pi + phase) * 0.1) * speedMultiplier;
 
-    // Wrap around screen edges
-    if (x < 0) x = size.width;
-    if (x > size.width) x = 0;
-    if (y < 0) y = size.height;
-    if (y > size.height) y = 0;
+    // Wrap around the edges; also spreads the initial positions over a canvas
+    // of any size instead of piling them on its borders
+    x %= size.width;
+    y %= size.height;
   }
 }

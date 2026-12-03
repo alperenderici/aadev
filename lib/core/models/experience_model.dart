@@ -1,9 +1,24 @@
+/// What an entry is, so jobs are never mistaken for projects
+enum ExperienceKind {
+  /// A company or venture I worked at
+  job,
+
+  /// Something I built and own
+  product,
+
+  /// Delivered for someone else
+  client,
+}
+
 /// Model for work experience/projects
 class ExperienceModel {
   final String id;
   final String titleKey; // Localization key
   final String descriptionKey; // Localization key
-  final String? companyName;
+  final ExperienceKind kind;
+
+  /// Localization key: my role for a job, the category for a project
+  final String labelKey;
   final String? companyLogo;
   final String? screenshot;
   final String? additionalScreenshot;
@@ -25,7 +40,8 @@ class ExperienceModel {
     required this.id,
     required this.titleKey,
     required this.descriptionKey,
-    this.companyName,
+    required this.kind,
+    required this.labelKey,
     this.companyLogo,
     this.screenshot,
     this.additionalScreenshot,

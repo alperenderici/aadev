@@ -14,6 +14,9 @@ import 'package:aad/features/generative_art/painters/galaxy_painter.dart';
 class GenerativeArtCanvas extends StatefulWidget {
   final ArtType artType;
 
+  /// Holds the current moment of the piece
+  final bool paused;
+
   // Particle controls
   final double particleSpeed;
   final double particleHue;
@@ -64,6 +67,7 @@ class GenerativeArtCanvas extends StatefulWidget {
   const GenerativeArtCanvas({
     super.key,
     required this.artType,
+    this.paused = false,
     this.particleSpeed = 1.0,
     this.particleHue = 0.0,
     this.particleSize = 1.0,
@@ -106,13 +110,24 @@ class _GenerativeArtCanvasState extends State<GenerativeArtCanvas>
   late AnimationController _controller;
   final Random _random = Random();
 
+  /// Kept between frames: the particles live inside the painter
+  ParticlesPainter? _particles;
+
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
-    )..repeat();
+    );
+    if (!widget.paused) _controller.repeat();
+  }
+
+  @override
+  void didUpdateWidget(GenerativeArtCanvas oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.paused == oldWidget.paused) return;
+    widget.paused ? _controller.stop() : _controller.repeat();
   }
 
   @override
@@ -141,7 +156,14 @@ class _GenerativeArtCanvasState extends State<GenerativeArtCanvas>
   CustomPainter _getPainter() {
     switch (widget.artType) {
       case ArtType.particles:
-        return ParticlesPainter(
+        final current = _particles;
+        if (current != null &&
+            current.speed == widget.particleSpeed &&
+            current.hue == widget.particleHue &&
+            current.particleSize == widget.particleSize) {
+          return current;
+        }
+        return _particles = ParticlesPainter(
           animation: _controller,
           random: _random,
           speed: widget.particleSpeed,

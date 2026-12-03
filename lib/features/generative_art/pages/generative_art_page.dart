@@ -1,728 +1,442 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:aad/features/generative_art/widgets/generative_art_canvas.dart';
-import 'package:aad/features/generative_art/models/art_type.dart';
-import 'package:aad/features/generative_art/widgets/art_controls.dart';
+import 'dart:math' as math;
 
-/// Generative Art Page
-class GenerativeArtPage extends HookWidget {
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:aad/features/generative_art/models/art_type.dart';
+import 'package:aad/features/generative_art/widgets/art_panel.dart';
+import 'package:aad/features/generative_art/widgets/art_theme.dart';
+import 'package:aad/features/generative_art/widgets/generative_art_canvas.dart';
+import 'package:aad/shared/widgets/aad_mark.dart';
+
+/// d_art: a small instrument for playing with generative pieces.
+///
+/// A list of works, a stage and a panel of parameters; the interface can be
+/// hidden to look at a piece on its own.
+class GenerativeArtPage extends StatefulWidget {
   const GenerativeArtPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isMobile = MediaQuery.of(context).size.width < 600;
+  State<GenerativeArtPage> createState() => _GenerativeArtPageState();
+}
 
-    // Art type state
-    final selectedArtType = useState(ArtType.frame);
+class _GenerativeArtPageState extends State<GenerativeArtPage> {
+  final math.Random _random = math.Random();
 
-    // Control panel visibility for mobile
-    final isControlPanelExpanded = useState(false);
+  /// Current parameter values of every work, in the order of its specs
+  final Map<ArtType, List<double>> _values = {
+    for (final type in ArtType.values)
+      type: [for (final param in artWorks[type]!.params) param.initial],
+  };
 
-    // Particle control parameters
-    final particleSpeed = useState(1.0);
-    final particleHue = useState(0.0);
-    final particleSize = useState(1.0);
+  ArtType _type = ArtType.frame;
+  bool? _paused;
+  bool _zen = false;
+  bool _panelOpen = false;
 
-    // Waves control parameters
-    final waveSpeed = useState(1.0);
-    final waveAmplitude = useState(1.0);
-    final waveFrequency = useState(1.0);
-    final waveHue = useState(0.0);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Start still for visitors who asked for less motion
+    _paused ??= MediaQuery.disableAnimationsOf(context);
+  }
 
-    // Fractals control parameters
-    final fractalDepth = useState(1.0);
-    final fractalRotationSpeed = useState(1.0);
-    final fractalScale = useState(1.0);
-    final fractalHue = useState(0.0);
+  void _step(int delta) {
+    const types = ArtType.values;
+    setState(() => _type = types[(_type.index + delta) % types.length]);
+  }
 
-    // Noise control parameters
-    final noiseScale = useState(1.0);
-    final noiseSpeed = useState(1.0);
-    final noiseFlowStrength = useState(1.0);
-    final noiseHue = useState(0.0);
+  void _togglePause() => setState(() => _paused = !_paused!);
 
-    // Spirals control parameters
-    final spiralRotationSpeed = useState(1.0);
-    final spiralCount = useState(1.0);
-    final spiralRadius = useState(1.0);
-    final spiralHue = useState(0.0);
+  void _toggleZen() => setState(() => _zen = !_zen);
 
-    // Frame control parameters
-    final frameSpeed = useState(1.0);
-    final frameFlowIntensity = useState(1.0);
-    final frameParticleCount = useState(1.0);
-    final frameHue = useState(0.0);
+  void _shuffle() {
+    setState(() {
+      _values[_type] = [
+        for (final param in artWorks[_type]!.params)
+          param.min + _random.nextDouble() * (param.max - param.min),
+      ];
+    });
+  }
 
-    // Flow control parameters
-    final flowSpeed = useState(1.0);
-    final flowParticleDensity = useState(1.0);
-    final flowTrailLength = useState(1.0);
-    final flowHue = useState(0.0);
+  void _reset() {
+    setState(() {
+      _values[_type] = [
+        for (final param in artWorks[_type]!.params) param.initial,
+      ];
+    });
+  }
 
-    // Galaxy control parameters
-    final galaxyRotationSpeed = useState(1.0);
-    final galaxyStarDensity = useState(1.0);
-    final galaxyCoreGlow = useState(1.0);
-    final galaxyHue = useState(0.0);
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    // Leave arrows and space to a focused button or slider
+    final free = node.hasPrimaryFocus;
 
-    // Local function to build control panel
-    Widget buildControlPanel() {
-      switch (selectedArtType.value) {
-        case ArtType.particles:
-          return ArtControls(
-            title: 'Particles',
-            controls: [
-              ArtControlItem(
-                label: 'Speed',
-                value: particleSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => particleSpeed.value = value,
-                valueLabel: '${particleSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.speed,
-                color: Colors.cyan,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: particleHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => particleHue.value = value,
-                valueLabel: '${particleHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  particleHue.value,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-              ArtControlItem(
-                label: 'Particle Size',
-                value: particleSize.value,
-                min: 0.5,
-                max: 3.0,
-                onChanged: (value) => particleSize.value = value,
-                valueLabel: '${particleSize.value.toStringAsFixed(1)}x',
-                icon: Icons.circle,
-                color: Colors.purple,
-              ),
-            ],
-          );
-        case ArtType.waves:
-          return ArtControls(
-            title: 'Waves',
-            controls: [
-              ArtControlItem(
-                label: 'Speed',
-                value: waveSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => waveSpeed.value = value,
-                valueLabel: '${waveSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.speed,
-                color: Colors.cyan,
-              ),
-              ArtControlItem(
-                label: 'Amplitude',
-                value: waveAmplitude.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => waveAmplitude.value = value,
-                valueLabel: '${waveAmplitude.value.toStringAsFixed(1)}x',
-                icon: Icons.waves,
-                color: Colors.blue,
-              ),
-              ArtControlItem(
-                label: 'Frequency',
-                value: waveFrequency.value,
-                min: 0.5,
-                max: 3.0,
-                onChanged: (value) => waveFrequency.value = value,
-                valueLabel: '${waveFrequency.value.toStringAsFixed(1)}x',
-                icon: Icons.graphic_eq,
-                color: Colors.purple,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: waveHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => waveHue.value = value,
-                valueLabel: '${waveHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  waveHue.value > 0 ? waveHue.value : 200,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.fractals:
-          return ArtControls(
-            title: 'Fractals',
-            controls: [
-              ArtControlItem(
-                label: 'Depth',
-                value: fractalDepth.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => fractalDepth.value = value,
-                valueLabel: '${fractalDepth.value.toStringAsFixed(1)}x',
-                icon: Icons.layers,
-                color: Colors.green,
-              ),
-              ArtControlItem(
-                label: 'Rotation Speed',
-                value: fractalRotationSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => fractalRotationSpeed.value = value,
-                valueLabel: '${fractalRotationSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.rotate_right,
-                color: Colors.orange,
-              ),
-              ArtControlItem(
-                label: 'Scale',
-                value: fractalScale.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => fractalScale.value = value,
-                valueLabel: '${fractalScale.value.toStringAsFixed(1)}x',
-                icon: Icons.zoom_in,
-                color: Colors.purple,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: fractalHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => fractalHue.value = value,
-                valueLabel: '${fractalHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  fractalHue.value > 0 ? fractalHue.value : 280,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.noise:
-          return ArtControls(
-            title: 'Noise Field',
-            controls: [
-              ArtControlItem(
-                label: 'Scale',
-                value: noiseScale.value,
-                min: 0.5,
-                max: 3.0,
-                onChanged: (value) => noiseScale.value = value,
-                valueLabel: '${noiseScale.value.toStringAsFixed(1)}x',
-                icon: Icons.grid_on,
-                color: Colors.teal,
-              ),
-              ArtControlItem(
-                label: 'Speed',
-                value: noiseSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => noiseSpeed.value = value,
-                valueLabel: '${noiseSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.speed,
-                color: Colors.cyan,
-              ),
-              ArtControlItem(
-                label: 'Flow Strength',
-                value: noiseFlowStrength.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => noiseFlowStrength.value = value,
-                valueLabel: '${noiseFlowStrength.value.toStringAsFixed(1)}x',
-                icon: Icons.water,
-                color: Colors.blue,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: noiseHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => noiseHue.value = value,
-                valueLabel: '${noiseHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  noiseHue.value > 0 ? noiseHue.value : 180,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.spirals:
-          return ArtControls(
-            title: 'Spirals',
-            controls: [
-              ArtControlItem(
-                label: 'Rotation Speed',
-                value: spiralRotationSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => spiralRotationSpeed.value = value,
-                valueLabel: '${spiralRotationSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.rotate_right,
-                color: Colors.orange,
-              ),
-              ArtControlItem(
-                label: 'Spiral Count',
-                value: spiralCount.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => spiralCount.value = value,
-                valueLabel: '${spiralCount.value.toStringAsFixed(1)}x',
-                icon: Icons.filter_9_plus,
-                color: Colors.purple,
-              ),
-              ArtControlItem(
-                label: 'Radius',
-                value: spiralRadius.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => spiralRadius.value = value,
-                valueLabel: '${spiralRadius.value.toStringAsFixed(1)}x',
-                icon: Icons.circle_outlined,
-                color: Colors.pink,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: spiralHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => spiralHue.value = value,
-                valueLabel: '${spiralHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  spiralHue.value > 0 ? spiralHue.value : 300,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.flow:
-          return ArtControls(
-            title: 'Flow Field',
-            controls: [
-              ArtControlItem(
-                label: 'Speed',
-                value: flowSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => flowSpeed.value = value,
-                valueLabel: '${flowSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.speed,
-                color: Colors.cyan,
-              ),
-              ArtControlItem(
-                label: 'Particle Density',
-                value: flowParticleDensity.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => flowParticleDensity.value = value,
-                valueLabel: '${flowParticleDensity.value.toStringAsFixed(1)}x',
-                icon: Icons.grain,
-                color: Colors.purple,
-              ),
-              ArtControlItem(
-                label: 'Trail Length',
-                value: flowTrailLength.value,
-                min: 0.3,
-                max: 2.0,
-                onChanged: (value) => flowTrailLength.value = value,
-                valueLabel: '${flowTrailLength.value.toStringAsFixed(1)}x',
-                icon: Icons.timeline,
-                color: Colors.pink,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: flowHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => flowHue.value = value,
-                valueLabel: '${flowHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  flowHue.value > 0 ? flowHue.value : 180,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.frame:
-          return ArtControls(
-            title: 'Frame',
-            controls: [
-              ArtControlItem(
-                label: 'Speed',
-                value: frameSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => frameSpeed.value = value,
-                valueLabel: '${frameSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.speed,
-                color: Colors.cyan,
-              ),
-              ArtControlItem(
-                label: 'Flow Intensity',
-                value: frameFlowIntensity.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => frameFlowIntensity.value = value,
-                valueLabel: '${frameFlowIntensity.value.toStringAsFixed(1)}x',
-                icon: Icons.water,
-                color: Colors.blue,
-              ),
-              ArtControlItem(
-                label: 'Particle Count',
-                value: frameParticleCount.value,
-                min: 0.5,
-                max: 2.0,
-                onChanged: (value) => frameParticleCount.value = value,
-                valueLabel: '${frameParticleCount.value.toStringAsFixed(1)}x',
-                icon: Icons.grain,
-                color: Colors.purple,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: frameHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => frameHue.value = value,
-                valueLabel: '${frameHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  frameHue.value > 0 ? frameHue.value : 200,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-        case ArtType.galaxy:
-          return ArtControls(
-            title: 'Galaxy',
-            controls: [
-              ArtControlItem(
-                label: 'Rotation Speed',
-                value: galaxyRotationSpeed.value,
-                min: 0.1,
-                max: 3.0,
-                onChanged: (value) => galaxyRotationSpeed.value = value,
-                valueLabel: '${galaxyRotationSpeed.value.toStringAsFixed(1)}x',
-                icon: Icons.rotate_right,
-                color: Colors.deepPurpleAccent,
-              ),
-              ArtControlItem(
-                label: 'Star Density',
-                value: galaxyStarDensity.value,
-                min: 0.5,
-                max: 2.5,
-                onChanged: (value) => galaxyStarDensity.value = value,
-                valueLabel: '${galaxyStarDensity.value.toStringAsFixed(1)}x',
-                icon: Icons.auto_awesome,
-                color: Colors.white,
-              ),
-              ArtControlItem(
-                label: 'Core Glow',
-                value: galaxyCoreGlow.value,
-                min: 0.5,
-                max: 2.5,
-                onChanged: (value) => galaxyCoreGlow.value = value,
-                valueLabel: '${galaxyCoreGlow.value.toStringAsFixed(1)}x',
-                icon: Icons.blur_on,
-                color: Colors.pinkAccent,
-              ),
-              ArtControlItem(
-                label: 'Color Hue',
-                value: galaxyHue.value,
-                min: 0,
-                max: 360,
-                onChanged: (value) => galaxyHue.value = value,
-                valueLabel: '${galaxyHue.value.toStringAsFixed(0)}°',
-                icon: Icons.palette,
-                color: HSVColor.fromAHSV(
-                  1.0,
-                  galaxyHue.value > 0 ? galaxyHue.value : 260,
-                  0.8,
-                  1.0,
-                ).toColor(),
-              ),
-            ],
-          );
-      }
+    if (free && key == LogicalKeyboardKey.arrowRight) {
+      _step(1);
+    } else if (free && key == LogicalKeyboardKey.arrowLeft) {
+      _step(-1);
+    } else if (free && key == LogicalKeyboardKey.space) {
+      _togglePause();
+    } else if (key == LogicalKeyboardKey.keyR) {
+      _shuffle();
+    } else if (key == LogicalKeyboardKey.keyH ||
+        (_zen && key == LogicalKeyboardKey.escape)) {
+      _toggleZen();
+    } else {
+      return KeyEventResult.ignored;
     }
+    return KeyEventResult.handled;
+  }
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          // Generative Art Background
-          Positioned.fill(
-            child: GenerativeArtCanvas(
-              artType: selectedArtType.value,
-              particleSpeed: particleSpeed.value,
-              particleHue: particleHue.value,
-              particleSize: particleSize.value,
-              waveSpeed: waveSpeed.value,
-              waveAmplitude: waveAmplitude.value,
-              waveFrequency: waveFrequency.value,
-              waveHue: waveHue.value,
-              fractalDepth: fractalDepth.value,
-              fractalRotationSpeed: fractalRotationSpeed.value,
-              fractalScale: fractalScale.value,
-              fractalHue: fractalHue.value,
-              noiseScale: noiseScale.value,
-              noiseSpeed: noiseSpeed.value,
-              noiseFlowStrength: noiseFlowStrength.value,
-              noiseHue: noiseHue.value,
-              spiralRotationSpeed: spiralRotationSpeed.value,
-              spiralCount: spiralCount.value,
-              spiralRadius: spiralRadius.value,
-              spiralHue: spiralHue.value,
-              frameSpeed: frameSpeed.value,
-              frameFlowIntensity: frameFlowIntensity.value,
-              frameParticleCount: frameParticleCount.value,
-              frameHue: frameHue.value,
-              flowSpeed: flowSpeed.value,
-              flowParticleDensity: flowParticleDensity.value,
-              flowTrailLength: flowTrailLength.value,
-              flowHue: flowHue.value,
-              galaxyRotationSpeed: galaxyRotationSpeed.value,
-              galaxyStarDensity: galaxyStarDensity.value,
-              galaxyCoreGlow: galaxyCoreGlow.value,
-              galaxyHue: galaxyHue.value,
-            ),
-          ),
+  /// The hue the interface borrows from the piece on stage
+  Color get _accent {
+    final hue = _values[_type]!.last;
+    return HSVColor.fromAHSV(
+      1,
+      hue > 0 ? hue % 360 : artWorks[_type]!.baseHue,
+      0.6,
+      1,
+    ).toColor();
+  }
 
-          // Top Navigation Bar
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.7),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-              child: Row(
-                children: [
-                  // Back Button
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  const SizedBox(width: 16),
-                  // Title
-                  Text(
-                    'd_art',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'monospace',
-                    ),
-                  ),
-                  const Spacer(),
-                  // Info Text
-                  Text(
-                    'Generative Art Gallery',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: Colors.white70,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 1000;
+    final accent = _accent;
 
-          // Art Controls Panel (changes based on selected art type)
-          // On mobile: floating button that expands/collapses
-          // On desktop: fixed panel on the right
-          if (isMobile)
-            Positioned(
-              right: 16,
-              top: 100,
-              bottom: 170,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  // Floating toggle button
-                  FloatingActionButton(
-                    mini: true,
-                    backgroundColor: theme.colorScheme.primary,
-                    onPressed: () {
-                      isControlPanelExpanded.value =
-                          !isControlPanelExpanded.value;
-                    },
-                    child: Icon(
-                      isControlPanelExpanded.value ? Icons.close : Icons.tune,
-                      color: Colors.white,
-                    ),
-                  ),
-                  // Expandable control panel
-                  if (isControlPanelExpanded.value) ...[
-                    const SizedBox(height: 8),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Container(
-                          constraints: const BoxConstraints(maxWidth: 280),
-                          child: buildControlPanel(),
+    final panel = ArtPanel(
+      work: artWorks[_type]!,
+      values: _values[_type]!,
+      accent: accent,
+      onChanged: (index, value) => setState(() {
+        _values[_type] = [..._values[_type]!]..[index] = value;
+      }),
+      onShuffle: _shuffle,
+      onReset: _reset,
+    );
+
+    final stage = _Stage(
+      type: _type,
+      accent: accent,
+      paused: _paused!,
+      zen: _zen,
+      showCaption: !_zen && (wide || !_panelOpen),
+      onPause: _togglePause,
+      onShuffle: _shuffle,
+      onZen: _toggleZen,
+      canvas: _canvas(),
+    );
+
+    return Theme(
+      data: ThemeData.dark(useMaterial3: true),
+      child: Focus(
+        autofocus: true,
+        onKeyEvent: _onKey,
+        child: Scaffold(
+          backgroundColor: ArtTheme.background,
+          body: SafeArea(
+            child: wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (!_zen)
+                        _Rail(
+                          selected: _type,
+                          accent: accent,
+                          onSelect: (type) => setState(() => _type = type),
+                        ),
+                      // Keyed so the piece survives hiding the interface
+                      Expanded(
+                        key: const ValueKey('stage'),
+                        child: Padding(
+                          padding: EdgeInsets.all(_zen ? 0 : 12),
+                          child: stage,
                         ),
                       ),
-                    ),
-                  ],
-                ],
-              ),
-            )
-          else
-            Positioned(right: 24, top: 100, child: buildControlPanel()),
+                      if (!_zen)
+                        SizedBox(
+                          width: 300,
+                          child: SingleChildScrollView(child: panel),
+                        ),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      if (!_zen)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                          child: Row(
+                            spacing: 14,
+                            children: [
+                              const AadMark(color: ArtTheme.text),
+                              Text('d_art', style: ArtTheme.title(22)),
+                              const Spacer(),
+                              IconButton(
+                                tooltip: 'Parameters',
+                                isSelected: _panelOpen,
+                                color: _panelOpen ? accent : ArtTheme.text,
+                                onPressed: () =>
+                                    setState(() => _panelOpen = !_panelOpen),
+                                icon: const Icon(Icons.tune),
+                              ),
+                            ],
+                          ),
+                        ),
+                      Expanded(
+                        key: const ValueKey('stage'),
+                        child: Padding(
+                          padding: EdgeInsets.all(_zen ? 0 : 8),
+                          child: stage,
+                        ),
+                      ),
+                      if (!_zen && _panelOpen)
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: MediaQuery.sizeOf(context).height * 0.38,
+                          ),
+                          child: SingleChildScrollView(child: panel),
+                        ),
+                      if (!_zen)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
+                          child: Row(
+                            spacing: 8,
+                            children: [
+                              for (final type in ArtType.values)
+                                ArtButton(
+                                  label: type.name,
+                                  accent: accent,
+                                  selected: type == _type,
+                                  onPressed: () => setState(() => _type = type),
+                                ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
 
-          // Bottom Art Selection Panel
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.8),
-                    Colors.transparent,
-                  ],
+  Widget _canvas() {
+    double v(ArtType type, int index) => _values[type]![index];
+
+    return GenerativeArtCanvas(
+      artType: _type,
+      paused: _paused!,
+      particleSpeed: v(ArtType.particles, 0),
+      particleSize: v(ArtType.particles, 1),
+      particleHue: v(ArtType.particles, 2),
+      waveSpeed: v(ArtType.waves, 0),
+      waveAmplitude: v(ArtType.waves, 1),
+      waveFrequency: v(ArtType.waves, 2),
+      waveHue: v(ArtType.waves, 3),
+      fractalDepth: v(ArtType.fractals, 0),
+      fractalRotationSpeed: v(ArtType.fractals, 1),
+      fractalScale: v(ArtType.fractals, 2),
+      fractalHue: v(ArtType.fractals, 3),
+      noiseScale: v(ArtType.noise, 0),
+      noiseSpeed: v(ArtType.noise, 1),
+      noiseFlowStrength: v(ArtType.noise, 2),
+      noiseHue: v(ArtType.noise, 3),
+      spiralRotationSpeed: v(ArtType.spirals, 0),
+      spiralCount: v(ArtType.spirals, 1),
+      spiralRadius: v(ArtType.spirals, 2),
+      spiralHue: v(ArtType.spirals, 3),
+      frameSpeed: v(ArtType.frame, 0),
+      frameFlowIntensity: v(ArtType.frame, 1),
+      frameParticleCount: v(ArtType.frame, 2),
+      frameHue: v(ArtType.frame, 3),
+      flowSpeed: v(ArtType.flow, 0),
+      flowParticleDensity: v(ArtType.flow, 1),
+      flowTrailLength: v(ArtType.flow, 2),
+      flowHue: v(ArtType.flow, 3),
+      galaxyRotationSpeed: v(ArtType.galaxy, 0),
+      galaxyStarDensity: v(ArtType.galaxy, 1),
+      galaxyCoreGlow: v(ArtType.galaxy, 2),
+      galaxyHue: v(ArtType.galaxy, 3),
+    );
+  }
+}
+
+/// Left column: the mark and the numbered list of works
+class _Rail extends StatelessWidget {
+  final ArtType selected;
+  final Color accent;
+  final ValueChanged<ArtType> onSelect;
+
+  const _Rail({
+    required this.selected,
+    required this.accent,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 232,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 16, 12, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const AadMark(color: ArtTheme.text),
+            const SizedBox(height: 32),
+            Text('d_art', style: ArtTheme.title(44)),
+            Text('generative instrument', style: ArtTheme.mono()),
+            const SizedBox(height: 28),
+            for (final type in ArtType.values)
+              Semantics(
+                selected: type == selected,
+                button: true,
+                child: InkWell(
+                  onTap: () => onSelect(type),
+                  borderRadius: BorderRadius.circular(8),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    child: Row(
+                      spacing: 12,
+                      children: [
+                        Text(
+                          '${type.index + 1}'.padLeft(2, '0'),
+                          style: ArtTheme.mono(
+                            color: type == selected ? accent : ArtTheme.faint,
+                          ),
+                        ),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: type == selected ? 24 : 0,
+                          height: 2,
+                          color: accent,
+                        ),
+                        Expanded(
+                          child: Text(
+                            type.name,
+                            overflow: TextOverflow.ellipsis,
+                            style: ArtTheme.title(
+                              18,
+                              color: type == selected
+                                  ? ArtTheme.text
+                                  : ArtTheme.faint,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Select Art Style',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: ArtType.values.map((artType) {
-                        final isSelected = selectedArtType.value == artType;
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: _ArtTypeButton(
-                            artType: artType,
-                            isSelected: isSelected,
-                            onTap: () {
-                              selectedArtType.value = artType;
-                            },
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
-                ],
-              ),
+            const SizedBox(height: 32),
+            Text(
+              '← →  switch\nspace  pause\nR  shuffle\nH  hide interface',
+              style: ArtTheme.mono(size: 12),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-class _ArtTypeButton extends HookWidget {
-  final ArtType artType;
-  final bool isSelected;
-  final VoidCallback onTap;
+/// The piece itself, with its caption and the transport buttons
+class _Stage extends StatelessWidget {
+  final ArtType type;
+  final Color accent;
+  final bool paused;
+  final bool zen;
+  final bool showCaption;
+  final VoidCallback onPause;
+  final VoidCallback onShuffle;
+  final VoidCallback onZen;
+  final Widget canvas;
 
-  const _ArtTypeButton({
-    required this.artType,
-    required this.isSelected,
-    required this.onTap,
+  const _Stage({
+    required this.type,
+    required this.accent,
+    required this.paused,
+    required this.zen,
+    required this.showCaption,
+    required this.onPause,
+    required this.onShuffle,
+    required this.onZen,
+    required this.canvas,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isHovered = useState(false);
+    final narrow = MediaQuery.sizeOf(context).width < 600;
 
-    return MouseRegion(
-      onEnter: (_) => isHovered.value = true,
-      onExit: (_) => isHovered.value = false,
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? theme.colorScheme.primary
-                : isHovered.value
-                ? Colors.white.withValues(alpha: 0.2)
-                : Colors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isSelected
-                  ? theme.colorScheme.primary
-                  : Colors.white.withValues(alpha: 0.3),
-              width: 2,
-            ),
-            boxShadow: isSelected || isHovered.value
-                ? [
-                    BoxShadow(
-                      color:
-                          (isSelected
-                                  ? theme.colorScheme.primary
-                                  : Colors.white)
-                              .withValues(alpha: 0.3),
-                      blurRadius: 20,
-                      spreadRadius: 2,
-                    ),
-                  ]
-                : null,
+    Widget button(IconData icon, String tooltip, VoidCallback onPressed) =>
+        IconButton(
+          tooltip: tooltip,
+          onPressed: onPressed,
+          style: IconButton.styleFrom(
+            backgroundColor: Colors.black.withValues(alpha: 0.55),
+            foregroundColor: ArtTheme.text,
+            side: const BorderSide(color: ArtTheme.line),
           ),
-          child: Column(
-            children: [
-              Icon(artType.icon, color: Colors.white, size: 32),
-              const SizedBox(height: 8),
-              Text(
-                artType.name,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: Colors.white,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          icon: Icon(icon, size: 20),
+        );
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(zen ? 0 : 20),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: Colors.black),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Painters may draw past their bounds
+            ClipRect(child: canvas),
+            // With the panel open on a phone it would sit on the piece
+            if (showCaption)
+              Positioned(
+                left: 20,
+                right: 20,
+                bottom: 18,
+                child: IgnorePointer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${type.index + 1}'.padLeft(2, '0'),
+                        style: ArtTheme.mono(color: accent),
+                      ),
+                      Text(type.name, style: ArtTheme.title(narrow ? 28 : 40)),
+                      Text(
+                        artWorks[type]!.about,
+                        style: ArtTheme.mono(
+                          color: ArtTheme.text.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
-          ),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: Row(
+                spacing: 6,
+                children: [
+                  button(
+                    paused ? Icons.play_arrow : Icons.pause,
+                    paused ? 'Play' : 'Pause',
+                    onPause,
+                  ),
+                  button(Icons.shuffle, 'Shuffle parameters', onShuffle),
+                  button(
+                    zen ? Icons.fullscreen_exit : Icons.fullscreen,
+                    zen ? 'Show interface' : 'Hide interface',
+                    onZen,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

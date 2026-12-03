@@ -1,171 +1,253 @@
 import 'package:flutter/material.dart';
+import 'package:aad/features/film/data/film_rolls_data.dart';
 import 'package:aad/features/film/models/film_roll.dart';
+import 'package:aad/features/film/widgets/film_bar.dart';
 import 'package:aad/features/film/widgets/film_image.dart';
 import 'package:aad/features/film/widgets/film_lightbox.dart';
 import 'package:aad/features/film/widgets/film_theme.dart';
 import 'package:aad/features/film/widgets/masonry_grid.dart';
 
-/// `/35mm/<id>` — one roll as a contact sheet, with whatever is catalogued
-/// about it above the frames.
-class FilmRollPage extends StatelessWidget {
+/// `/35mm/<id>` — one roll: its label, then the frames either hung as a wall or
+/// one after another at full width.
+class FilmRollPage extends StatefulWidget {
   final FilmRoll roll;
 
   const FilmRollPage({super.key, required this.roll});
 
   @override
+  State<FilmRollPage> createState() => _FilmRollPageState();
+}
+
+class _FilmRollPageState extends State<FilmRollPage> {
+  bool _oneByOne = false;
+
+  FilmRoll get roll => widget.roll;
+
+  void _open(int index) =>
+      FilmLightbox.show(context, roll: roll, initialIndex: index);
+
+  void _back() {
+    final navigator = Navigator.of(context);
+    navigator.canPop()
+        ? navigator.pop()
+        : navigator.pushReplacementNamed('/35mm');
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
+    final width = MediaQuery.sizeOf(context).width;
+    final gutter = filmGutter(context);
+    final narrow = width < 700;
     final columns = width < 600
         ? 2
         : width < 1000
         ? 3
-        : width < 1440
-        ? 4
-        : 5;
-    final horizontalPadding = width < 600 ? 16.0 : 40.0;
+        : 4;
+    const rolls = FilmRollsData.rolls;
+    final position = rolls.indexWhere((r) => r.id == roll.id);
 
     return Scaffold(
       backgroundColor: FilmTheme.background,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1400),
-          child: CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPadding,
-                  56,
-                  horizontalPadding,
-                  32,
-                ),
-                sliver: SliverToBoxAdapter(child: _RollHeader(roll: roll)),
-              ),
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPadding,
-                  0,
-                  horizontalPadding,
-                  80,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: MasonryGrid(
-                    columnCount: columns,
-                    spacing: width < 600 ? 8 : 12,
-                    aspectRatios: List.generate(
-                      roll.frameCount,
-                      roll.aspectRatio,
+      body: SafeArea(
+        child: Column(
+          children: [
+            FilmBar(
+              actions: [
+                if (narrow)
+                  IconButton(
+                    tooltip: 'Tüm rulolar',
+                    onPressed: _back,
+                    icon: const Icon(
+                      Icons.grid_view,
+                      color: FilmTheme.textPrimary,
                     ),
-                    itemBuilder: (context, index) => _FrameTile(
-                      roll: roll,
-                      index: index,
-                      onTap: () => FilmLightbox.show(
-                        context,
+                  )
+                else
+                  FilmChip(label: '← Tüm rulolar', onTap: _back),
+              ],
+            ),
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(gutter, 48, gutter, 32),
+                    sliver: SliverToBoxAdapter(
+                      child: _RollLabel(
                         roll: roll,
-                        initialIndex: index,
+                        position: position,
+                        total: rolls.length,
                       ),
                     ),
                   ),
-                ),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 24),
+                    sliver: SliverToBoxAdapter(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          FilmChip(
+                            label: 'Duvar',
+                            selected: !_oneByOne,
+                            onTap: () => setState(() => _oneByOne = false),
+                          ),
+                          FilmChip(
+                            label: 'Tek tek',
+                            selected: _oneByOne,
+                            onTap: () => setState(() => _oneByOne = true),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: _oneByOne
+                          ? filmGutter(context, maxWidth: 900)
+                          : gutter,
+                    ),
+                    sliver: _oneByOne
+                        ? SliverList.separated(
+                            itemCount: roll.frameCount,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 40),
+                            itemBuilder: (context, index) => _LargeFrame(
+                              roll: roll,
+                              index: index,
+                              onTap: () => _open(index),
+                            ),
+                          )
+                        : SliverToBoxAdapter(
+                            child: MasonryGrid(
+                              columnCount: columns,
+                              spacing: narrow ? 8 : 16,
+                              aspectRatios: List.generate(
+                                roll.frameCount,
+                                roll.aspectRatio,
+                              ),
+                              itemBuilder: (context, index) => _FrameTile(
+                                roll: roll,
+                                index: index,
+                                onTap: () => _open(index),
+                              ),
+                            ),
+                          ),
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(gutter, 72, gutter, 72),
+                    sliver: SliverToBoxAdapter(
+                      child: _Neighbours(
+                        previous:
+                            rolls[(position - 1 + rolls.length) % rolls.length],
+                        next: rolls[(position + 1) % rolls.length],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _RollHeader extends StatelessWidget {
+/// Title on the left, the catalogue entry on the right
+class _RollLabel extends StatelessWidget {
   final FilmRoll roll;
+  final int position;
+  final int total;
 
-  const _RollHeader({required this.roll});
+  const _RollLabel({
+    required this.roll,
+    required this.position,
+    required this.total,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final isNarrow = MediaQuery.of(context).size.width < 600;
+    final width = MediaQuery.sizeOf(context).width;
 
-    final entries = <({String label, String value})>[
-      if (roll.filmStock != null) (label: 'FİLM', value: roll.filmStock!),
-      if (roll.camera != null) (label: 'MAKİNE', value: roll.camera!),
-      if (roll.shotOn != null) (label: 'ÇEKİM', value: roll.shotOn!),
-      if (roll.developedAt != null) (label: 'YIKAMA', value: roll.developedAt!),
-      if (roll.developedOn != null)
-        (label: 'YIKAMA TARİHİ', value: roll.developedOn!),
-      if (roll.scannedAt != null) (label: 'TARAMA', value: roll.scannedAt!),
-    ];
+    final entries = [
+      ('Film', roll.filmStock),
+      ('Makine', roll.camera),
+      ('Çekim', roll.shotOn),
+      ('Yıkama', roll.developedAt),
+      ('Yıkama tarihi', roll.developedOn),
+      ('Tarama', roll.scannedAt),
+      ('Kare', '${roll.frameCount}'),
+    ].where((entry) => entry.$2 != null).toList();
 
-    return Column(
+    final title = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
       children: [
-        InkWell(
-          onTap: () => Navigator.of(context).canPop()
-              ? Navigator.of(context).pop()
-              : Navigator.of(context).pushReplacementNamed('/35mm'),
-          borderRadius: BorderRadius.circular(4),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: Text('← tüm rulolar', style: FilmTheme.label),
+        Row(
+          spacing: 10,
+          children: [
+            StockDot(roll.filmStock, size: 12),
+            Text(
+              'Rulo ${position + 1} / $total',
+              style: FilmTheme.mono(color: FilmTheme.textSecondary),
+            ),
+          ],
+        ),
+        Semantics(
+          header: true,
+          child: Text(
+            roll.title,
+            style: FilmTheme.display((width * 0.07).clamp(44, 96)),
           ),
         ),
-        const SizedBox(height: 22),
-        Text(
-          roll.title,
-          style: TextStyle(
-            fontSize: isNarrow ? 28 : 38,
-            height: 1.15,
-            fontWeight: FontWeight.bold,
-            letterSpacing: -0.5,
-            color: FilmTheme.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 18),
+        if (roll.notes != null)
+          Text(roll.notes!, style: FilmTheme.body(size: 17)),
+        if (!roll.hasMetadata)
+          Text('Bu rulonun künyesi henüz girilmedi.', style: FilmTheme.body()),
+      ],
+    );
 
-        if (entries.isNotEmpty)
-          Wrap(
-            spacing: 36,
-            runSpacing: 18,
-            children: [
-              for (final entry in entries)
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(entry.label, style: FilmTheme.label),
-                    const SizedBox(height: 3),
-                    Text(entry.value, style: FilmTheme.value),
-                  ],
+    final catalogue = Column(
+      children: [
+        for (final (label, value) in entries)
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: FilmTheme.border)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 16,
+              children: [
+                SizedBox(
+                  width: 120,
+                  child: Text(label, style: FilmTheme.mono()),
                 ),
-            ],
-          )
-        else
-          Text(
-            'Bu rulonun künyesi henüz girilmedi.',
-            style: FilmTheme.value.copyWith(color: FilmTheme.textFaint),
-          ),
-
-        if (roll.notes != null) ...[
-          const SizedBox(height: 20),
-          SizedBox(
-            width: 640,
-            child: Text(
-              roll.notes!,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.6,
-                color: FilmTheme.textSecondary,
-              ),
+                Expanded(
+                  child: Text(
+                    value!,
+                    style: FilmTheme.body(color: FilmTheme.textPrimary),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+      ],
+    );
 
-        const SizedBox(height: 26),
-        Text(
-          '${roll.frameCount} KARE',
-          style: FilmTheme.label.copyWith(color: FilmTheme.accent),
-        ),
-        const SizedBox(height: 16),
-        const Divider(height: 1, color: FilmTheme.border),
-        const SizedBox(height: 24),
+    if (width < 900) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 28,
+        children: [title, catalogue],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: 64,
+      children: [
+        Expanded(child: title),
+        SizedBox(width: 400, child: catalogue),
       ],
     );
   }
@@ -191,50 +273,140 @@ class _FrameTileState extends State<_FrameTile> {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: _hovered ? FilmTheme.accent : Colors.transparent,
-            ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              FilmImage(url: widget.roll.thumbUrl(widget.index)),
-              // Frame number, revealed on hover like a strip edge marking.
-              AnimatedOpacity(
-                duration: const Duration(milliseconds: 160),
-                opacity: _hovered ? 1 : 0,
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Container(
-                    margin: const EdgeInsets.all(6),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 3,
-                    ),
-                    color: Colors.black.withValues(alpha: 0.65),
-                    child: Text(
-                      (widget.index + 1).toString().padLeft(2, '0'),
-                      style: FilmTheme.label.copyWith(
-                        color: FilmTheme.textPrimary,
+    final number = widget.index + 1;
+
+    return Semantics(
+      button: true,
+      label: 'Kare $number',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                AnimatedScale(
+                  scale: _hovered ? 1.04 : 1,
+                  duration: const Duration(milliseconds: 320),
+                  curve: Curves.easeOut,
+                  child: FilmImage(url: widget.roll.thumbUrl(widget.index)),
+                ),
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 160),
+                  opacity: _hovered ? 1 : 0,
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Container(
+                      margin: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      color: Colors.black.withValues(alpha: 0.65),
+                      child: Text(
+                        '$number'.padLeft(2, '0'),
+                        style: FilmTheme.mono(color: FilmTheme.textPrimary),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+}
+
+/// One frame at reading width, numbered underneath
+class _LargeFrame extends StatelessWidget {
+  final FilmRoll roll;
+  final int index;
+  final VoidCallback onTap;
+
+  const _LargeFrame({
+    required this.roll,
+    required this.index,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final portrait = !roll.isLandscape(index);
+
+    return Column(
+      spacing: 8,
+      children: [
+        ConstrainedBox(
+          // A portrait frame at full width would be taller than the screen
+          constraints: BoxConstraints(maxWidth: portrait ? 540 : 900),
+          child: AspectRatio(
+            aspectRatio: roll.aspectRatio(index),
+            child: InkWell(
+              onTap: onTap,
+              child: FilmImage(url: roll.fullUrl(index)),
+            ),
+          ),
+        ),
+        Text('${index + 1}'.padLeft(2, '0'), style: FilmTheme.mono()),
+      ],
+    );
+  }
+}
+
+class _Neighbours extends StatelessWidget {
+  final FilmRoll previous;
+  final FilmRoll next;
+
+  const _Neighbours({required this.previous, required this.next});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget link(FilmRoll roll, String label) => InkWell(
+      onTap: () =>
+          Navigator.of(context).pushReplacementNamed('/35mm/${roll.id}'),
+      child: Container(
+        padding: const EdgeInsets.only(top: 18, bottom: 8),
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: FilmTheme.textPrimary)),
+        ),
+        child: Row(
+          spacing: 18,
+          children: [
+            SizedBox(
+              width: 84,
+              height: 104,
+              child: FilmImage(url: roll.coverUrl),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 6,
+                children: [
+                  Text(label, style: FilmTheme.mono()),
+                  Text(roll.title, style: FilmTheme.display(30)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final left = link(previous, '← Önceki rulo');
+    final right = link(next, 'Sonraki rulo →');
+    return MediaQuery.sizeOf(context).width < 700
+        ? Column(spacing: 20, children: [left, right])
+        : Row(
+            spacing: 28,
+            children: [
+              Expanded(child: left),
+              Expanded(child: right),
+            ],
+          );
   }
 }

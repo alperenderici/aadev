@@ -45,7 +45,11 @@ class FilmLightbox extends StatefulWidget {
 class _FilmLightboxState extends State<FilmLightbox> {
   late final PageController _controller;
   late final FocusNode _focusNode;
+  late final ScrollController _strip;
   late int _index;
+
+  static const double _thumbWidth = 72;
+  static const double _thumbGap = 6;
 
   @override
   void initState() {
@@ -53,12 +57,28 @@ class _FilmLightboxState extends State<FilmLightbox> {
     _index = widget.initialIndex;
     _controller = PageController(initialPage: widget.initialIndex);
     _focusNode = FocusNode();
+    _strip = ScrollController();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _centreThumb());
+  }
+
+  /// Keeps the current frame in the middle of the strip
+  void _centreThumb() {
+    if (!_strip.hasClients) return;
+    final target =
+        _index * (_thumbWidth + _thumbGap) -
+        (_strip.position.viewportDimension - _thumbWidth) / 2;
+    _strip.animateTo(
+      target.clamp(0, _strip.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
   void dispose() {
     _controller.dispose();
     _focusNode.dispose();
+    _strip.dispose();
     super.dispose();
   }
 
@@ -104,110 +124,122 @@ class _FilmLightboxState extends State<FilmLightbox> {
       onKeyEvent: _onKey,
       child: Scaffold(
         backgroundColor: Colors.black,
-        body: Stack(
-          children: [
-            PageView.builder(
-              controller: _controller,
-              itemCount: roll.frameCount,
-              onPageChanged: (i) => setState(() => _index = i),
-              itemBuilder: (context, index) {
-                return InteractiveViewer(
-                  maxScale: 4,
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      isNarrow ? 8 : 64,
-                      isNarrow ? 64 : 72,
-                      isNarrow ? 8 : 64,
-                      isNarrow ? 72 : 64,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
+                child: Row(
+                  spacing: 16,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        roll.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: FilmTheme.display(26),
+                      ),
                     ),
-                    child: FilmImage(
-                      url: roll.fullUrl(index),
-                      fit: BoxFit.contain,
-                      placeholderColor: Colors.black,
+                    Text(
+                      '${(_index + 1).toString().padLeft(2, '0')} / '
+                      '${roll.frameCount.toString().padLeft(2, '0')}',
+                      style: FilmTheme.mono(color: FilmTheme.textSecondary),
                     ),
-                  ),
-                );
-              },
-            ),
-
-            // Close button
-            Positioned(
-              top: 12,
-              right: 12,
-              child: _RoundButton(
-                icon: Icons.close,
-                tooltip: 'Kapat (Esc)',
-                onTap: () => Navigator.of(context).maybePop(),
-              ),
-            ),
-
-            // Roll name, top left
-            Positioned(
-              top: 22,
-              left: 20,
-              right: 72,
-              child: Text(
-                roll.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: FilmTheme.counter.copyWith(
-                  color: FilmTheme.textSecondary,
+                    _RoundButton(
+                      icon: Icons.close,
+                      tooltip: 'Kapat (Esc)',
+                      onTap: () => Navigator.of(context).maybePop(),
+                    ),
+                  ],
                 ),
               ),
-            ),
+              Expanded(
+                child: Stack(
+                  children: [
+                    PageView.builder(
+                      controller: _controller,
+                      itemCount: roll.frameCount,
+                      onPageChanged: (i) {
+                        setState(() => _index = i);
+                        _centreThumb();
+                      },
+                      itemBuilder: (context, index) {
+                        return InteractiveViewer(
+                          maxScale: 4,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isNarrow ? 8 : 72,
+                              vertical: 8,
+                            ),
+                            child: FilmImage(
+                              url: roll.fullUrl(index),
+                              fit: BoxFit.contain,
+                              placeholderColor: Colors.black,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
 
-            // Previous / next, desktop only — touch users swipe.
-            if (!isNarrow) ...[
-              Positioned(
-                left: 12,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: _RoundButton(
-                    icon: Icons.chevron_left,
-                    tooltip: 'Önceki (←)',
-                    onTap: _index > 0 ? () => _step(-1) : null,
-                  ),
+                    // Previous / next, desktop only — touch users swipe.
+                    if (!isNarrow) ...[
+                      Positioned(
+                        left: 12,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(
+                          child: _RoundButton(
+                            icon: Icons.chevron_left,
+                            tooltip: 'Önceki (←)',
+                            onTap: _index > 0 ? () => _step(-1) : null,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 12,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(
+                          child: _RoundButton(
+                            icon: Icons.chevron_right,
+                            tooltip: 'Sonraki (→)',
+                            onTap: _index < roll.frameCount - 1
+                                ? () => _step(1)
+                                : null,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              Positioned(
-                right: 12,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: _RoundButton(
-                    icon: Icons.chevron_right,
-                    tooltip: 'Sonraki (→)',
-                    onTap: _index < roll.frameCount - 1 ? () => _step(1) : null,
+              // The whole roll along the bottom
+              SizedBox(
+                height: 76,
+                child: ListView.separated(
+                  controller: _strip,
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  itemCount: roll.frameCount,
+                  separatorBuilder: (_, _) => const SizedBox(width: _thumbGap),
+                  itemBuilder: (context, i) => GestureDetector(
+                    onTap: () => _controller.jumpToPage(i),
+                    child: AnimatedOpacity(
+                      duration: const Duration(milliseconds: 160),
+                      opacity: i == _index ? 1 : 0.35,
+                      child: SizedBox(
+                        width: _thumbWidth,
+                        child: FilmImage(url: roll.thumbUrl(i)),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ],
-
-            // Frame counter
-            Positioned(
-              bottom: 20,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    '${(_index + 1).toString().padLeft(2, '0')} / '
-                    '${roll.frameCount.toString().padLeft(2, '0')}',
-                    style: FilmTheme.counter,
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
