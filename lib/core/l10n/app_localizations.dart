@@ -21,6 +21,47 @@ class AppLocalizations {
   static final Map<String, Map<String, String>> _localizedValues = {
     'en': {
       // Navigation
+      // Contact sheet design
+      'sheet_nav_work': 'Work',
+      'sheet_nav_index': 'Index',
+      'sheet_nav_notes': 'Notes',
+      'sheet_nav_proofs': 'Proofs',
+      'sheet_nav_contact': 'Contact',
+      'sheet_hero_kicker': 'HI, I\'M  ·  İZMİR, TÜRKİYE',
+      'sheet_hero_note': 'that\'s me!',
+      'sheet_work_label': 'ROLL 01 — SHIPPED',
+      'sheet_index_label': 'ROLL 02 — INDEX SHEET',
+      'sheet_index_note': 'tap a row to develop it',
+      'sheet_notes_label': 'ROLL 03 — MARGIN NOTES',
+      'sheet_proofs_label': 'ROLL 04 — PROOFS',
+      'sheet_beyond_label': "ROLL 06 — OFF DUTY",
+      'sheet_beyond_note': 'step inside',
+      'sheet_contact_label': "ROLL 05 — CONTACT",
+      'sheet_note_mixory': 'native audio engine!',
+      'sheet_note_analog': 'for film people',
+      'sheet_note_rembetika': 'pitch perfect',
+      'sheet_note_json': 'open source ✓',
+      'sheet_note_parkflick': 'still developing…',
+      'sheet_note_stage': 'on stage',
+      'about_entrepreneur_title': 'Entrepreneurial Mindset',
+      'about_entrepreneur_desc':
+          'Co-founded Train One health-tech startup, leading product development from concept to production.',
+      'about_fullstack_title': 'Full-Stack Development',
+      'about_fullstack_desc':
+          'Expert in Flutter, React, Node.js. Building scalable cross-platform apps with clean architecture.',
+      'about_solver_title': 'Problem Solver',
+      'about_solver_desc':
+          'Solving complex technical challenges and delivering innovative solutions with real business value.',
+      'about_lead_title': 'Project Leadership',
+      'about_lead_desc':
+          'Leading development teams, managing projects from ideation to deployment, mentoring developers.',
+      'about_community_title': 'Startup Ecosystem',
+      'about_community_desc':
+          'Active in tech community through GDG events, hackathons. Embracing AI-enhanced workflows.',
+      'about_impact_title': 'Impact-Driven',
+      'about_impact_desc':
+          'Building products that matter. From health-tech to e-commerce, improving user experiences.',
+
       'nav_home': 'Home',
       'nav_products': 'Products',
       'nav_about': 'About',
@@ -40,13 +81,13 @@ class AppLocalizations {
       // Featured products
       'products_title': 'Featured Products',
       'products_subtitle': 'Built and published by me',
-      'product_mixory_category': 'Audio · iOS',
+      'product_mixory_category': "Music app · iOS",
       'product_mixory_desc':
           'Multitrack recorder and mixer with a native audio engine, AUv3 plugin hosting, Ableton Link and MIDI control.',
-      'product_analog_category': 'Photography · iOS & Android',
+      'product_analog_category': "Photography app · iOS & Android",
       'product_analog_desc':
           'Film photography companion: light meter, frame log, live film looks, negative scanner and darkroom timer.',
-      'product_rembetika_category': 'Music · iOS & Android',
+      'product_rembetika_category': "Music app · iOS & Android",
       'product_rembetika_desc':
           'Tuner for traditional Rebetiko instruments with real-time pitch detection and a custom A4 reference.',
       'product_json_category': 'Open source · Flutter package',
@@ -60,7 +101,7 @@ class AppLocalizations {
       'geo_pink_desc':
           'Member app for a ballet and pilates studio: class schedule and bookings.',
       'geo_wou_desc':
-          'App for a fitness club and e-sports arena, with phone entry at the turnstile.',
+          "App for a fitness club and e-sports arena, with a payment system and phone entry at the turnstile.",
 
       // About Section
       'about_title': 'About Me',
@@ -129,6 +170,35 @@ class AppLocalizations {
       'common_view_less': 'View Less',
 
       // Experiences
+      'exp_group_job': 'Work Experience',
+      'exp_group_job_note': 'Companies and teams I have worked with',
+      'exp_group_product': 'My Own Products',
+      'exp_group_product_note': 'Apps and packages I build for myself',
+      'exp_group_client': 'Client Projects',
+      'exp_group_client_note': 'Websites and apps delivered for others',
+      'geo_apps_desc':
+          'I built these with a teammate, and my part went beyond the code: architecture decisions, store visuals, ASO and most things in between, close to a technical lead role.',
+      'exp_opex_label': 'Flutter Developer',
+      'exp_wellnow_label': 'Flutter Developer · Part-time',
+      'exp_fitgo_label': 'Co-founder & Lead Developer',
+      'exp_upwork_label': 'Freelance Flutter Developer',
+      'exp_akilli_konum_label': 'Flutter Developer · Akıllı Ekip, Kanguru',
+      'exp_boly_label': 'Flutter Developer · Volunteer',
+      'exp_mobilist_label': "Flutter Developer Intern",
+      'exp_ntt_label': '.NET Team Intern',
+      'exp_appy_label': 'Flutter Developer Intern',
+      'exp_parkflick_label': 'Video app · iOS CarPlay',
+      'exp_json_studio_label': 'Open source · Flutter package',
+      'exp_mixory_label': 'Music app · iOS',
+      'exp_analog_buddy_label': 'Photography app · iOS & Android',
+      'exp_rembetika_label': 'Music app · iOS & Android',
+      'exp_caproll_label': 'Photo sharing app · iOS, Android & Web',
+      'exp_fildisiatelier_label': 'Website · Chocolate atelier',
+      'exp_hygge_label': 'Web app · Skin art studio',
+      'exp_gagas_label': 'Loyalty app · Restaurant',
+      'exp_alper_bekat_label': 'Personal website',
+      'exp_biko_label': 'QR web app · Machine industry',
+      'exp_mrlt_label': 'Portfolio website · Arda Nural',
       'exp_opex_title': 'Opex',
       'exp_opex_desc':
           "Hotel operation, CRM and guest products.\n\nMobile: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside.\nWeb: BackOffice, Biblos, Akra Loyalty, Yaşmak and a chatbot widget for websites.\n\nI also built the opex.app website with Next.js and produced the LinkedIn social media content.",
@@ -138,36 +208,39 @@ class AppLocalizations {
       'exp_fitgo_title': 'Train One',
       'exp_fitgo_desc':
           'Developed a comprehensive fitness and wellness platform with features including workout tracking, nutrition planning, and social features.',
-      'exp_akilli_konum_title': 'Akıllı Ekip & Kanguru',
+      'exp_akilli_konum_title': "Akıllı Konum Teknolojileri",
       'exp_akilli_konum_desc':
           "Akıllı Ekip: built the web platform where admins and managers track their field teams, with real-time geofencing.\n\nKanguru Family Tracking (TÜBİTAK 1507): built the Flutter mobile app and web admin panel, with native Android sensor streaming over MethodChannel.",
-      'exp_boly_title': 'Flutter Dev. - Boly',
+      'exp_boly_title': "Boly",
       'exp_boly_desc': 'A volunteer team project application.',
-      'exp_hygge_title': 'Hygge - Web App',
+      'exp_hygge_title': "Hygge Skin Art",
       'exp_hygge_desc':
           'Web app for Hygge Skin Art. Includes admin panel and spin wheel feature.',
-      'exp_biko_title': 'Product Development Solution',
+      'exp_biko_title': "BİKO Mühendislik",
       'exp_biko_desc': 'A product development solution for BİKO Mühendislik.',
-      'exp_alper_bekat_title': 'Personal Website',
+      'exp_alper_bekat_title': "Alper Bekat",
       'exp_alper_bekat_desc':
           'Personal information website for Alper Bekat with multi-language option.',
-      'exp_gagas_title': 'Restaurant Loyalty App',
+      'exp_gagas_title': "Gaga's Hot Fried Chicken",
       'exp_gagas_desc':
           'Loyalty web application for Gaga\'s Hot Fried Chicken restaurant.',
       'exp_mrlt_title': 'Mrlt',
       'exp_mrlt_desc':
           'Web app for Arda Nural. Personal information, portfolio and gallery site.',
-      'exp_mobilist_title': 'Jr. Flutter Dev. - Mobilist',
+      'exp_mobilist_title': "Mobilist",
       'exp_mobilist_desc':
-          'Full-time position at Mobilist. Mostly worked with Amber project. Also handled problem fixes on Turksat project.',
-      'exp_appy_title': 'MVP Of An Application',
+          "Contributed to the Borusan (Boom360), Türksat, ParaKolay and Amber projects, and led the bilingual (Arabic/English) UI of the Amber loyalty app.",
+      'exp_appy_title': "Appy Ventures",
       'exp_appy_desc':
           'As an intern at Appy Ventures, developed minimum viable product with responsive design.',
+      'exp_ntt_title': 'NTT Data Business Solutions',
+      'exp_ntt_desc':
+          'Interned on the .NET team at NTT Data Business Solutions Turkey, covering .NET Core fundamentals and Flutter UI tasks.',
 
       // WellNow / Geo Spor
-      'exp_wellnow_title': 'WellNow & Party Wizard',
+      'exp_wellnow_title': "Geo Sports Group",
       'exp_wellnow_desc':
-          'Full Stack developer at Geo Spor, building apps including WellNow — discover and book gyms, yoga, pilates, spas and more with one tap; Fabrika Mensa — industrial site tenant management system; and a customer app for Pink Point Ballet & Pilates Studio.',
+          "Apps including WellNow, Party Wizard, Pink Point Studio and WOU (with payment infrastructure), plus Fabrika Mensa, a tenant management system for an industrial site.\n\nBuilt together with a teammate. Beyond the code, I had a hand in architecture decisions, store visuals and ASO, in a role close to a technical lead.",
 
       // Analog Buddy
       'exp_analog_buddy_title': 'Analog Buddy',
@@ -228,6 +301,47 @@ class AppLocalizations {
     },
     'tr': {
       // Navigation
+      // Contact sheet design
+      'sheet_nav_work': 'İşler',
+      'sheet_nav_index': 'İndeks',
+      'sheet_nav_notes': 'Notlar',
+      'sheet_nav_proofs': 'Belgeler',
+      'sheet_nav_contact': 'İletişim',
+      'sheet_hero_kicker': 'MERHABA, BEN  ·  İZMİR, TÜRKİYE',
+      'sheet_hero_note': 'bu benim!',
+      'sheet_work_label': 'RULO 01 — YAYINDA',
+      'sheet_index_label': 'RULO 02 — İNDEKS FÖYÜ',
+      'sheet_index_note': 'banyo etmek için dokun',
+      'sheet_notes_label': 'RULO 03 — KENAR NOTLARI',
+      'sheet_proofs_label': 'RULO 04 — BELGELER',
+      'sheet_beyond_label': "RULO 06 — MESAİ DIŞI",
+      'sheet_beyond_note': 'içeri gir',
+      'sheet_contact_label': "RULO 05 — İLETİŞİM",
+      'sheet_note_mixory': 'native ses motoru!',
+      'sheet_note_analog': 'filmciler için',
+      'sheet_note_rembetika': 'tam perdesinde',
+      'sheet_note_json': 'açık kaynak ✓',
+      'sheet_note_parkflick': 'hâlâ banyoda…',
+      'sheet_note_stage': 'sahnede',
+      'about_entrepreneur_title': 'Girişimci Bakış',
+      'about_entrepreneur_desc':
+          'Train One sağlık teknolojisi girişiminin kurucu ortağıyım; ürün geliştirmeyi fikirden canlıya yürüttüm.',
+      'about_fullstack_title': 'Full-Stack Geliştirme',
+      'about_fullstack_desc':
+          'Flutter, React ve Node.js ile temiz mimaride, ölçeklenebilir çapraz platform uygulamalar geliştiriyorum.',
+      'about_solver_title': 'Problem Çözücü',
+      'about_solver_desc':
+          'Karmaşık teknik sorunları çözüp gerçek iş değeri taşıyan yenilikçi çözümler üretiyorum.',
+      'about_lead_title': 'Proje Liderliği',
+      'about_lead_desc':
+          'Geliştirme ekiplerine liderlik ediyor, projeleri fikirden yayına yönetiyor, geliştiricilere mentorluk yapıyorum.',
+      'about_community_title': 'Girişim Ekosistemi',
+      'about_community_desc':
+          'GDG etkinlikleri ve hackathonlarla teknoloji topluluğunda aktifim; AI destekli çalışma biçimini benimsiyorum.',
+      'about_impact_title': 'Etki Odaklı',
+      'about_impact_desc':
+          'Sağlık teknolojisinden e-ticarete, kullanıcı deneyimini iyileştiren anlamlı ürünler geliştiriyorum.',
+
       'nav_home': 'Ana Sayfa',
       'nav_products': 'Ürünler',
       'nav_about': 'Hakkımda',
@@ -247,13 +361,13 @@ class AppLocalizations {
       // Featured products
       'products_title': 'Öne Çıkan Ürünler',
       'products_subtitle': 'Geliştirip yayınladığım ürünler',
-      'product_mixory_category': 'Ses · iOS',
+      'product_mixory_category': "Müzik uygulaması · iOS",
       'product_mixory_desc':
           'Native ses motoru, AUv3 eklenti desteği, Ableton Link ve MIDI kontrolü olan çok kanallı kayıt ve miks uygulaması.',
-      'product_analog_category': 'Fotoğraf · iOS ve Android',
+      'product_analog_category': "Fotoğraf uygulaması · iOS ve Android",
       'product_analog_desc':
           'Analog fotoğrafçılar için yardımcı: ışık ölçer, kare kaydı, canlı film görünümü, negatif tarayıcı ve karanlık oda zamanlayıcısı.',
-      'product_rembetika_category': 'Müzik · iOS ve Android',
+      'product_rembetika_category': "Müzik uygulaması · iOS ve Android",
       'product_rembetika_desc':
           'Geleneksel Rembetiko enstrümanları için gerçek zamanlı ses algılamalı, A4 referansı ayarlanabilen akort uygulaması.',
       'product_json_category': 'Açık kaynak · Flutter paketi',
@@ -267,7 +381,7 @@ class AppLocalizations {
       'geo_pink_desc':
           'Bale ve pilates stüdyosunun üye uygulaması: ders programı ve rezervasyon.',
       'geo_wou_desc':
-          'Fitness salonu ve e-spor arenası kulübünün uygulaması; turnikeden telefonla giriş.',
+          "Fitness salonu ve e-spor arenası kulübünün uygulaması; ödeme altyapısı ve turnikeden telefonla giriş.",
 
       // About Section
       'about_title': 'Hakkımda',
@@ -336,6 +450,37 @@ class AppLocalizations {
       'common_view_less': 'Daha Az',
 
       // Experiences
+      'exp_group_job': 'İş Deneyimi',
+      'exp_group_job_note': 'Çalıştığım şirketler ve ekipler',
+      'exp_group_product': 'Kendi Ürünlerim',
+      'exp_group_product_note':
+          'Kendim için geliştirdiğim uygulama ve paketler',
+      'exp_group_client': 'Müşteri Projeleri',
+      'exp_group_client_note':
+          'Başkaları için teslim ettiğim web siteleri ve uygulamalar',
+      'geo_apps_desc':
+          'Bunları bir ekip arkadaşımla birlikte geliştirdik. İşim kodla sınırlı değildi: mimari kararlar, store görselleri, ASO ve arada kalan hemen her şey; teknik liderliğe yakın bir roldü.',
+      'exp_opex_label': 'Flutter Geliştirici',
+      'exp_wellnow_label': 'Flutter Geliştirici · Yarı zamanlı',
+      'exp_fitgo_label': 'Kurucu Ortak ve Baş Geliştirici',
+      'exp_upwork_label': 'Serbest Flutter Geliştirici',
+      'exp_akilli_konum_label': 'Flutter Geliştirici · Akıllı Ekip, Kanguru',
+      'exp_boly_label': 'Flutter Geliştirici · Gönüllü',
+      'exp_mobilist_label': "Flutter Geliştirici Stajyeri",
+      'exp_ntt_label': '.NET Ekibi Stajyeri',
+      'exp_appy_label': 'Flutter Geliştirici Stajyeri',
+      'exp_parkflick_label': 'Video uygulaması · iOS CarPlay',
+      'exp_json_studio_label': 'Açık kaynak · Flutter paketi',
+      'exp_mixory_label': 'Müzik uygulaması · iOS',
+      'exp_analog_buddy_label': 'Fotoğraf uygulaması · iOS ve Android',
+      'exp_rembetika_label': 'Müzik uygulaması · iOS ve Android',
+      'exp_caproll_label': 'Fotoğraf paylaşım uygulaması · iOS, Android ve Web',
+      'exp_fildisiatelier_label': 'Web sitesi · Çikolata atölyesi',
+      'exp_hygge_label': 'Web uygulaması · Skin art stüdyosu',
+      'exp_gagas_label': 'Sadakat uygulaması · Restoran',
+      'exp_alper_bekat_label': 'Kişisel web sitesi',
+      'exp_biko_label': 'QR web uygulaması · Makine sektörü',
+      'exp_mrlt_label': 'Portfolyo sitesi · Arda Nural',
       'exp_opex_title': 'Opex',
       'exp_opex_desc':
           "Otel operasyon, CRM ve misafir ürünleri.\n\nMobil: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside.\nWeb: BackOffice, Biblos, Akra Loyalty, Yaşmak ve web siteleri için chatbot widget'ı.\n\nAyrıca opex.app web sitesini Next.js ile geliştirdim ve LinkedIn sosyal medya paylaşımlarını ürettim.",
@@ -345,36 +490,39 @@ class AppLocalizations {
       'exp_fitgo_title': 'Train One',
       'exp_fitgo_desc':
           'Antrenman takibi, beslenme planlaması ve sosyal özellikler içeren kapsamlı bir fitness ve wellness platformu geliştirdim.',
-      'exp_akilli_konum_title': 'Akıllı Ekip & Kanguru',
+      'exp_akilli_konum_title': "Akıllı Konum Teknolojileri",
       'exp_akilli_konum_desc':
           "Akıllı Ekip: yöneticilerin saha ekiplerini gerçek zamanlı bölge takibiyle izlediği web platformunu geliştirdim.\n\nKanguru Aile Takip (TÜBİTAK 1507): Flutter mobil uygulamasını ve web yönetim panelini geliştirdim; MethodChannel ile native Android sensör verisi aktarımını ekledim.",
-      'exp_boly_title': 'Flutter Dev. - Boly',
+      'exp_boly_title': "Boly",
       'exp_boly_desc': 'Gönüllü ekip projesi uygulaması.',
-      'exp_hygge_title': 'Hygge - Web Uygulaması',
+      'exp_hygge_title': "Hygge Skin Art",
       'exp_hygge_desc':
           'Hygge Skin Art için web uygulaması. Admin paneli ve çark çevirme özelliği içerir.',
-      'exp_biko_title': 'Ürün Geliştirme Çözümü',
+      'exp_biko_title': "BİKO Mühendislik",
       'exp_biko_desc': 'BİKO Mühendislik için ürün geliştirme çözümü.',
-      'exp_alper_bekat_title': 'Kişisel Web Sitesi',
+      'exp_alper_bekat_title': "Alper Bekat",
       'exp_alper_bekat_desc':
           'Alper Bekat için çok dilli seçeneğe sahip kişisel bilgi web sitesi.',
-      'exp_gagas_title': 'Restoran Sadakat Uygulaması',
+      'exp_gagas_title': "Gaga's Hot Fried Chicken",
       'exp_gagas_desc':
           'Gaga\'s Hot Fried Chicken restoranı için sadakat web uygulaması.',
       'exp_mrlt_title': 'Mrlt',
       'exp_mrlt_desc':
           'Arda Nural için web uygulaması. Kişisel bilgi, portföy ve galeri sitesi.',
-      'exp_mobilist_title': 'Jr. Flutter Dev. - Mobilist',
+      'exp_mobilist_title': "Mobilist",
       'exp_mobilist_desc':
-          'Mobilist\'te tam zamanlı pozisyon. Çoğunlukla Amber projesi üzerinde çalıştım. Ayrıca Turksat projesinde sorun düzeltmeleri yaptım.',
-      'exp_appy_title': 'Bir Uygulamanın MVP\'si',
+          "Borusan (Boom360), Türksat, ParaKolay ve Amber projelerine katkı verdim; Amber sadakat uygulamasının iki dilli (Arapça/İngilizce) arayüzüne liderlik ettim.",
+      'exp_appy_title': "Appy Ventures",
       'exp_appy_desc':
           'Appy Ventures\'ta stajyer olarak, responsive tasarıma sahip minimum uygulanabilir ürün geliştirdim.',
+      'exp_ntt_title': 'NTT Data Business Solutions',
+      'exp_ntt_desc':
+          'NTT Data Business Solutions Türkiye\'de .NET ekibinde staj yaptım; .NET Core temelleri ve Flutter arayüz işleri üzerinde çalıştım.',
 
       // WellNow / Geo Spor
-      'exp_wellnow_title': 'WellNow & Party Wizard',
+      'exp_wellnow_title': "Geo Sports Group",
       'exp_wellnow_desc':
-          'Geo Spor bünyesinde Full Stack geliştirici olarak birden fazla uygulama geliştirdim: WellNow — spor salonları, yoga, pilates, spa ve daha fazlasını keşfet, tek tıkla rezerve et; Fabrika Mensa — endüstriyel site kiracı yönetim sistemi; ve Pink Point Ballet & Pilates Studio için bir müşteri uygulaması.',
+          "WellNow, Party Wizard, Pink Point Studio ve ödeme altyapısı olan WOU gibi uygulamalar; ayrıca bir sanayi sitesi için kiracı yönetim sistemi Fabrika Mensa.\n\nBir ekip arkadaşımla birlikte geliştirdik. Kodun ötesinde mimari kararlar, store görselleri ve ASO dahil hemen her işe dokundum; teknik liderliğe yakın bir roldü.",
 
       // Analog Buddy
       'exp_analog_buddy_title': 'Analog Buddy',

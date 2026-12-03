@@ -1,209 +1,173 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// The "contact sheet" palette: photo paper by day, darkroom by night.
+@immutable
+class SheetColors extends ThemeExtension<SheetColors> {
+  /// Page background
+  final Color paper;
+
+  /// Raised surfaces: cards, menus
+  final Color card;
+
+  /// Main text
+  final Color ink;
+
+  /// Secondary text
+  final Color faded;
+
+  /// Hairlines
+  final Color line;
+
+  /// Safelight orange, the signature accent
+  final Color safelight;
+
+  /// Grease pencil used to mark up the sheet
+  final Color pencil;
+
+  /// Flutter brand blue, one shade per background for contrast
+  final Color flutterBlue;
+
+  /// Film base; lifted in the darkroom so the strip stands off the page
+  final Color film;
+
+  const SheetColors({
+    required this.paper,
+    required this.card,
+    required this.ink,
+    required this.faded,
+    required this.line,
+    required this.safelight,
+    required this.pencil,
+    required this.flutterBlue,
+    required this.film,
+  });
+
+  /// Fixed film colours, for things that look the same in both themes
+  static const Color filmBase = Color(0xFF14110F);
+  static const Color filmPrint = Color(0xFFE8A33D);
+  static const Color filmInk = Color(0xFFF3EDE4);
+
+  static const SheetColors light = SheetColors(
+    paper: Color(0xFFF1ECE2),
+    card: Color(0xFFFBF8F2),
+    ink: Color(0xFF191613),
+    faded: Color(0xFF645C52),
+    line: Color(0x29191613),
+    safelight: Color(0xFFC7420A),
+    pencil: Color(0xFFC81E1E),
+    flutterBlue: Color(0xFF0553B1),
+    film: filmBase,
+  );
+
+  static const SheetColors dark = SheetColors(
+    paper: Color(0xFF0F0D0C),
+    card: Color(0xFF1A1715),
+    ink: Color(0xFFF3EDE4),
+    faded: Color(0xFFA79D90),
+    line: Color(0x26F3EDE4),
+    safelight: Color(0xFFFF6B35),
+    pencil: Color(0xFFFFD23F),
+    flutterBlue: Color(0xFF54C5F8),
+    film: Color(0xFF2B2521),
+  );
+
+  @override
+  SheetColors copyWith() => this;
+
+  @override
+  SheetColors lerp(ThemeExtension<SheetColors>? other, double t) {
+    if (other is! SheetColors) return this;
+    return SheetColors(
+      paper: Color.lerp(paper, other.paper, t)!,
+      card: Color.lerp(card, other.card, t)!,
+      ink: Color.lerp(ink, other.ink, t)!,
+      faded: Color.lerp(faded, other.faded, t)!,
+      line: Color.lerp(line, other.line, t)!,
+      safelight: Color.lerp(safelight, other.safelight, t)!,
+      pencil: Color.lerp(pencil, other.pencil, t)!,
+      flutterBlue: Color.lerp(flutterBlue, other.flutterBlue, t)!,
+      film: Color.lerp(film, other.film, t)!,
+    );
+  }
+}
+
+/// Type styles of the sheet
+class SheetType {
+  SheetType._();
+
+  /// Oversized headlines
+  static TextStyle display(double size, Color color) =>
+      GoogleFonts.bricolageGrotesque(
+        fontSize: size,
+        height: 0.98,
+        letterSpacing: -size * 0.025,
+        fontWeight: FontWeight.w800,
+        color: color,
+      );
+
+  /// Titles of frames and rows
+  static TextStyle title(double size, Color color) =>
+      GoogleFonts.bricolageGrotesque(
+        fontSize: size,
+        height: 1.15,
+        fontWeight: FontWeight.w700,
+        color: color,
+      );
+
+  static TextStyle body(Color color, {double size = 15}) =>
+      GoogleFonts.inter(fontSize: size, height: 1.65, color: color);
+
+  /// Edge printing: frame numbers and labels
+  static TextStyle mono(Color color, {double size = 12}) =>
+      GoogleFonts.spaceMono(
+        fontSize: size,
+        height: 1.4,
+        letterSpacing: 1.2,
+        color: color,
+      );
+
+  /// Handwritten grease pencil notes
+  static TextStyle hand(Color color, {double size = 24}) => GoogleFonts.caveat(
+    fontSize: size,
+    height: 1,
+    fontWeight: FontWeight.w700,
+    color: color,
+  );
+}
+
+extension SheetContext on BuildContext {
+  SheetColors get sheet => Theme.of(this).extension<SheetColors>()!;
+}
+
 /// App theme configuration
 class AppTheme {
   AppTheme._();
 
-  // Color Palette
-  static const Color primaryLight = Color(0xFF2196F3);
-  static const Color primaryDark = Color(0xFF64B5F6);
-  static const Color secondaryLight = Color(0xFFFF5722);
-  static const Color secondaryDark = Color(0xFFFF7043);
-  static const Color backgroundLight = Color(0xFFFAFAFA);
-  static const Color backgroundDark = Color(0xFF121212);
-  static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF1E1E1E);
-  static const Color errorLight = Color(0xFFD32F2F);
-  static const Color errorDark = Color(0xFFEF5350);
+  static ThemeData get lightTheme =>
+      _build(Brightness.light, SheetColors.light);
 
-  // Flutter brand blue, one shade per background for contrast
-  static const Color flutterBlueLight = Color(0xFF0175C2);
-  static const Color flutterBlueDark = Color(0xFF54C5F8);
+  static ThemeData get darkTheme => _build(Brightness.dark, SheetColors.dark);
 
-  /// Light theme
-  static ThemeData get lightTheme {
-    final textTheme = GoogleFonts.interTextTheme();
+  static ThemeData _build(Brightness brightness, SheetColors c) {
+    final base = ThemeData(useMaterial3: true, brightness: brightness);
 
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: const ColorScheme.light(
-        primary: primaryLight,
-        secondary: secondaryLight,
-        surface: surfaceLight,
-        error: errorLight,
+    return base.copyWith(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: c.safelight,
+        brightness: brightness,
+        primary: c.safelight,
+        secondary: c.flutterBlue,
+        surface: c.card,
+        onSurface: c.ink,
       ),
-      scaffoldBackgroundColor: backgroundLight,
-      textTheme: textTheme.copyWith(
-        displayLarge: textTheme.displayLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.black87,
-        ),
-        displayMedium: textTheme.displayMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.black87,
-        ),
-        displaySmall: textTheme.displaySmall?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.black87,
-        ),
-        headlineLarge: textTheme.headlineLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.black87,
-        ),
-        headlineMedium: textTheme.headlineMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.black87,
-        ),
-        headlineSmall: textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.black87,
-        ),
-        bodyLarge: textTheme.bodyLarge?.copyWith(color: Colors.black87),
-        bodyMedium: textTheme.bodyMedium?.copyWith(color: Colors.black87),
-        bodySmall: textTheme.bodySmall?.copyWith(color: Colors.black54),
-      ),
-      appBarTheme: AppBarTheme(
-        elevation: 0,
-        backgroundColor: surfaceLight,
-        foregroundColor: Colors.black87,
-        titleTextStyle: textTheme.titleLarge?.copyWith(
-          color: Colors.black87,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        color: surfaceLight,
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      iconTheme: const IconThemeData(color: Colors.black87),
-      dividerTheme: const DividerThemeData(color: Colors.black12, thickness: 1),
-    );
-  }
-
-  /// Dark theme
-  static ThemeData get darkTheme {
-    final textTheme = GoogleFonts.interTextTheme(ThemeData.dark().textTheme);
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: const ColorScheme.dark(
-        primary: primaryDark,
-        secondary: secondaryDark,
-        surface: surfaceDark,
-        error: errorDark,
-      ),
-      scaffoldBackgroundColor: backgroundDark,
-      textTheme: textTheme.copyWith(
-        displayLarge: textTheme.displayLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-        displayMedium: textTheme.displayMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-        displaySmall: textTheme.displaySmall?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-        headlineLarge: textTheme.headlineLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-        headlineMedium: textTheme.headlineMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-        headlineSmall: textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-        bodyLarge: textTheme.bodyLarge?.copyWith(color: Colors.white),
-        bodyMedium: textTheme.bodyMedium?.copyWith(color: Colors.white),
-        bodySmall: textTheme.bodySmall?.copyWith(color: Colors.white70),
-      ),
-      appBarTheme: AppBarTheme(
-        elevation: 0,
-        backgroundColor: surfaceDark,
-        foregroundColor: Colors.white,
-        titleTextStyle: textTheme.titleLarge?.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        elevation: 2,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        color: surfaceDark,
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          textStyle: textTheme.labelLarge?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      iconTheme: const IconThemeData(color: Colors.white),
-      dividerTheme: const DividerThemeData(color: Colors.white12, thickness: 1),
+      scaffoldBackgroundColor: c.paper,
+      textTheme: GoogleFonts.interTextTheme(
+        base.textTheme,
+      ).apply(bodyColor: c.ink, displayColor: c.ink),
+      iconTheme: IconThemeData(color: c.ink),
+      dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
+      extensions: [c],
     );
   }
 }

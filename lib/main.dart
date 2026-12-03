@@ -63,7 +63,7 @@ class MyApp extends ConsumerWidget {
       // Routes
       initialRoute: '/',
       routes: {
-        '/': (context) => const SelectionArea(child: HomePage()),
+        '/': (context) => const _HomeRoute(),
         '/generative-art': (context) => DeferredPage(
           load: generative_art.loadLibrary,
           builder: (context) => generative_art.GenerativeArtPage(),
@@ -92,5 +92,28 @@ class MyApp extends ConsumerWidget {
         builder: (context) => film.buildFilmPage(rollId),
       ),
     );
+  }
+}
+
+/// Builds the home page only once it is on screen.
+///
+/// A deep link to a side page puts home underneath it without ever laying it
+/// out, which text selection cannot cope with.
+class _HomeRoute extends StatefulWidget {
+  const _HomeRoute();
+
+  @override
+  State<_HomeRoute> createState() => _HomeRouteState();
+}
+
+class _HomeRouteState extends State<_HomeRoute> {
+  bool _shown = false;
+
+  @override
+  Widget build(BuildContext context) {
+    _shown = _shown || (ModalRoute.of(context)?.isCurrent ?? true);
+    return _shown
+        ? const SelectionArea(child: HomePage())
+        : const SizedBox.shrink();
   }
 }
