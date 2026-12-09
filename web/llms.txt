@@ -4,11 +4,19 @@
 
 Ali Alperen Derici specializes in Flutter/Dart app development: MVPs built from Figma designs, production-grade cross-platform apps, and Flutter web development. He works with Riverpod, Firebase, and Supabase, and takes on freelance and contract work directly or via Upwork.
 
+## Services
+- Freelance Flutter development: MVPs from Figma designs, production cross-platform apps (iOS, Android, Web), Flutter web.
+- Based in İzmir, Türkiye; works remotely worldwide in English and Turkish. Contact below or via Upwork.
+- Mobil uygulama geliştirme (Flutter): iOS, Android ve web için MVP ve üretim uygulamaları, freelance.
+
 ## Live Products & Apps
 - [Analog Buddy](https://analogbuddy.com/): companion app for film photographers — light metering, frame tracking, film simulation, negative scanning, and GPS shot logging.
 - [Rembetika](https://rembetikaapp.com/): professional tuner for traditional Rebetiko instruments with real-time pitch detection and customizable A4 reference.
 - [Caproll](https://caproll.app/): private QR-based photo-sharing platform for weddings and events, available on iOS, Android, and Web.
 - [WellNow](https://wellnowapp.com/): discover and book gyms, yoga, pilates, and spas with one tap. Built as part of [Geo Spor](https://geosportsgroup.com), alongside Fabrika Mensa (industrial tenant management) and Party Wizard (event planning).
+
+- [Mixory](https://mixory-app.web.app/): Flutter web app.
+- [json_studio](https://pub.dev/packages/json_studio): open-source Flutter package for viewing and editing JSON as a tree.
 
 ## Experience
 - 2026–present: Opex — hotel operation, CRM and guest products (Flutter, GetX, MS SQL). Mobile: Opex Quality, Voyage, Maxx Royal, Akra, NG Phaselis, Hillside. Web: BackOffice, Biblos, Akra Loyalty, Yaşmak, a website chatbot widget. Also built the opex.app website (Next.js) and produced LinkedIn content.

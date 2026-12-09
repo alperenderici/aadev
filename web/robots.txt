@@ -69,4 +69,29 @@ Allow: /
 Disallow: /35mm
 Disallow: /film/
 
+User-agent: Applebot
+Allow: /
+Disallow: /35mm
+Disallow: /film/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /35mm
+Disallow: /film/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /35mm
+Disallow: /film/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /35mm
+Disallow: /film/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /35mm
+Disallow: /film/
+
 Sitemap: https://alialperenderici.dev/sitemap.xml

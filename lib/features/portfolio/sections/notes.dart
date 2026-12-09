@@ -111,7 +111,12 @@ class NotesSection extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(10, 10, 10, 36),
         child: AspectRatio(
           aspectRatio: 3 / 4,
-          child: Image.asset(image, fit: BoxFit.cover, semanticLabel: ''),
+          child: Image.asset(
+            image,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.high,
+            semanticLabel: '',
+          ),
         ),
       ),
     );

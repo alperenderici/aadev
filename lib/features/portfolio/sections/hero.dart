@@ -109,25 +109,35 @@ class _FocusTags extends StatelessWidget {
     final c = context.sheet;
     final narrow = MediaQuery.sizeOf(context).width < 430;
 
-    Widget tag(String label, {Color? accent, Widget? leading}) => Container(
-      padding: EdgeInsets.symmetric(horizontal: narrow ? 8 : 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: accent?.withValues(alpha: 0.14),
-        border: Border.all(color: accent ?? c.line, width: 1.5),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 7,
-        children: [
-          ?leading,
-          Text(
-            label,
-            style: SheetType.mono(accent ?? c.ink).copyWith(
-              fontWeight: accent == null ? FontWeight.w400 : FontWeight.w700,
-            ),
+    Widget tag(String label, {Color? accent, Widget? leading}) => Hoverable(
+      builder: (context, hovered) {
+        final tone = hovered ? hoverSwap(c, accent ?? c.ink) : accent;
+        return Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: narrow ? 8 : 12,
+            vertical: 7,
           ),
-        ],
-      ),
+          decoration: BoxDecoration(
+            color: tone?.withValues(alpha: 0.14),
+            border: Border.all(color: tone ?? c.line, width: 1.5),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 7,
+            children: [
+              ?leading,
+              Text(
+                label,
+                style: SheetType.mono(tone ?? c.ink).copyWith(
+                  fontWeight: accent == null
+                      ? FontWeight.w400
+                      : FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
 
     return Wrap(
@@ -180,6 +190,7 @@ class _Portrait extends StatelessWidget {
                         child: Image.asset(
                           AssetPaths.profilePhoto,
                           fit: BoxFit.cover,
+                          filterQuality: FilterQuality.high,
                           semanticLabel: 'Ali Alperen Derici',
                         ),
                       ),
@@ -188,8 +199,9 @@ class _Portrait extends StatelessWidget {
                     const Align(
                       alignment: Alignment(0.05, -0.2),
                       child: FractionallySizedBox(
-                        widthFactor: 0.62,
-                        heightFactor: 0.64,
+                        widthFactor: 0.86,
+                        // 4:5 frame, so 0.688 of the height is a true circle
+                        heightFactor: 0.688,
                         child: PencilMark(
                           strokeWidth: 4,
                           bleed: EdgeInsets.zero,
