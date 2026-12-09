@@ -10,12 +10,12 @@ Ali Alperen Derici specializes in Flutter/Dart app development: MVPs built from 
 - Mobil uygulama geliştirme (Flutter): iOS, Android ve web için MVP ve üretim uygulamaları, freelance.
 
 ## Live Products & Apps
-- [Analog Buddy](https://analogbuddy.com/): companion app for film photographers — light metering, frame tracking, film simulation, negative scanning, and GPS shot logging.
-- [Rembetika](https://rembetikaapp.com/): professional tuner for traditional Rebetiko instruments with real-time pitch detection and customizable A4 reference.
+- [Analog Buddy](https://analogbuddy.com/) ([App Store](https://apps.apple.com/us/app/analog-buddy-film-camera/id6760268456), [Google Play](https://play.google.com/store/apps/details?id=com.alperenderici.analogBuddy)): companion app for film photographers — light metering, frame tracking, film simulation, negative scanning, and GPS shot logging.
+- [Rembetika](https://rembetikaapp.com/) ([App Store](https://apps.apple.com/us/app/rembetika-instrument-tuner/id6762800032), [Google Play](https://play.google.com/store/apps/details?id=com.alperenderici.rembetika)): professional tuner for traditional Rebetiko instruments with real-time pitch detection and customizable A4 reference.
 - [Caproll](https://caproll.app/): private QR-based photo-sharing platform for weddings and events, available on iOS, Android, and Web.
 - [WellNow](https://wellnowapp.com/): discover and book gyms, yoga, pilates, and spas with one tap. Built as part of [Geo Spor](https://geosportsgroup.com), alongside Fabrika Mensa (industrial tenant management) and Party Wizard (event planning).
 
-- [Mixory](https://mixory-app.web.app/): Flutter web app.
+- [Mixory](https://mixory-app.web.app/) ([App Store](https://apps.apple.com/us/app/mixory-multitrack-recorder/id6810612907)): multitrack recorder.
 - [json_studio](https://pub.dev/packages/json_studio): open-source Flutter package for viewing and editing JSON as a tree.
 
 ## Experience
