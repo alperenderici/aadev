@@ -131,7 +131,7 @@ class _PencilPainter extends CustomPainter {
     for (var i = 0; i <= steps; i++) {
       final u = i / steps;
       final angle = -math.pi * 0.85 + u * math.pi * 2.18;
-      final wobble = 1 + 0.035 * math.sin(angle * 3) + 0.05 * (u - 0.5);
+      final wobble = 1 + 0.012 * math.sin(angle * 3) + 0.04 * (u - 0.5);
       final point = Offset(
         r.center.dx + math.cos(angle) * r.width / 2 * wobble,
         r.center.dy + math.sin(angle) * r.height / 2 * wobble,

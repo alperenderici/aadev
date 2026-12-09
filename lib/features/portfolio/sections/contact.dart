@@ -39,19 +39,19 @@ class ContactSection extends StatelessWidget {
             bleed: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
             child: InkWell(
               onTap: _sendEmail,
-              child: Text(
-                AppConstants.email,
-                style: SheetType.display(
-                  (width * 0.05).clamp(20, 52),
-                  c.safelight,
+              child: Hoverable(
+                builder: (context, hovered) => Text(
+                  AppConstants.email,
+                  style: SheetType.display(
+                    (width * 0.05).clamp(20, 52),
+                    hovered ? hoverSwap(c, c.safelight) : c.safelight,
+                  ),
                 ),
               ),
             ),
           ),
           const SizedBox(height: 48),
-          Wrap(
-            spacing: 48,
-            runSpacing: 32,
+          _Groups(
             children: [
               _request(
                 context,
@@ -77,16 +77,17 @@ class ContactSection extends StatelessWidget {
                 ),
               ),
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 12,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 16,
                 children: [
                   Text(
                     l10n.translate('upwork_service_title'),
-                    style: SheetType.title(18, c.ink),
+                    style: SheetType.title(26, c.ink),
                   ),
                   SheetButton(
                     label: l10n.translate('upwork_service_cta'),
                     icon: FontAwesomeIcons.upwork,
+                    fontSize: 16,
                     onPressed: () => openLink(AppConstants.upworkServiceUrl),
                   ),
                 ],
@@ -96,16 +97,16 @@ class ContactSection extends StatelessWidget {
           const SizedBox(height: 64),
           Divider(color: c.line),
           const SizedBox(height: 20),
-          Text(l10n.socialTitle, style: SheetType.title(18, c.ink)),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 24,
-            runSpacing: 4,
-            children: [
+          Text(l10n.socialTitle, style: SheetType.title(26, c.ink)),
+          const SizedBox(height: 12),
+          _LinkGrid(
+            links: [
               for (final link in SocialLinks.all)
                 SheetLink(
                   label: link.name,
                   icon: link.icon,
+                  fontSize: 17,
+                  underline: false,
                   onTap: () {
                     AnalyticsService.logSocialLinkClick(link.name);
                     openLink(link.url);
@@ -133,6 +134,7 @@ class ContactSection extends StatelessWidget {
         SheetButton(
           label: label,
           icon: FontAwesomeIcons.envelope,
+          fontSize: 16,
           onPressed: () {
             AnalyticsService.logCVDownload('${type}_REQUEST_$code');
             _mail(subject, body);
@@ -140,16 +142,19 @@ class ContactSection extends StatelessWidget {
         );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 12,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 16,
       children: [
-        Text(title, style: SheetType.title(18, c.ink)),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        Text(title, style: SheetType.title(26, c.ink)),
+        Row(
+          spacing: 12,
           children: [
-            button(l10n.cvEnglish, 'EN', subjects.$1, bodies.$1),
-            button(l10n.cvTurkish, 'TR', subjects.$2, bodies.$2),
+            Expanded(
+              child: button(l10n.cvEnglish, 'EN', subjects.$1, bodies.$1),
+            ),
+            Expanded(
+              child: button(l10n.cvTurkish, 'TR', subjects.$2, bodies.$2),
+            ),
           ],
         ),
       ],
@@ -206,6 +211,64 @@ class SheetFooter extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Equal-width columns on wide screens, a stack on narrow ones, so every
+/// title and button lines up
+class _Groups extends StatelessWidget {
+  final List<Widget> children;
+
+  const _Groups({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 900) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 40,
+            children: children,
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 56,
+          children: [for (final child in children) Expanded(child: child)],
+        );
+      },
+    );
+  }
+}
+
+/// Equal-width cells in as many columns as fit, with no rules between them
+class _LinkGrid extends StatelessWidget {
+  final List<Widget> links;
+
+  const _LinkGrid({required this.links});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = switch (constraints.maxWidth) {
+          >= 900 => 4,
+          >= 560 => 3,
+          _ => 2,
+        };
+        const gap = 24.0;
+        final cell = (constraints.maxWidth - gap * (columns - 1)) / columns;
+
+        return Wrap(
+          spacing: gap,
+          runSpacing: 4,
+          children: [
+            for (final link in links) SizedBox(width: cell, child: link),
+          ],
+        );
+      },
     );
   }
 }

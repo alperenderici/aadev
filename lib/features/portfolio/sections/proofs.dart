@@ -141,6 +141,7 @@ class _Slide extends StatelessWidget {
                       certificate.imagePath,
                       fit: BoxFit.cover,
                       width: double.infinity,
+                      filterQuality: FilterQuality.high,
                       semanticLabel: title,
                     ),
                   ),
@@ -170,7 +171,11 @@ class _Slide extends StatelessWidget {
         child: Stack(
           children: [
             InteractiveViewer(
-              child: Image.asset(certificate.imagePath, fit: BoxFit.contain),
+              child: Image.asset(
+                certificate.imagePath,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+              ),
             ),
             Positioned(
               top: 0,

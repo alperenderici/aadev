@@ -64,9 +64,16 @@ class _TickerPainter extends CustomPainter {
 
   _TickerPainter(this.animation, this.style) : super(repaint: animation);
 
+  /// AI workflow first, then the stack, ending with the editors
   static const String _text =
-      'FLUTTER 400  ▸  MOBILE  ▸  AI  ▸  WEB  ▸  CLOUD  ▸  '
-      'FROM IDEA TO LAUNCH  ▸  ';
+      'CLAUDE  ▸  COPILOT  ▸  CURSOR  ▸  OPENAI API  ▸  '
+      'FLUTTER  ▸  DART  ▸  TYPESCRIPT  ▸  REACT  ▸  NEXT.JS  ▸  NODE.JS  ▸  '
+      'KOTLIN  ▸  PYTHON  ▸  C#  ▸  '
+      'RIVERPOD  ▸  BLOC  ▸  GETX  ▸  CLEAN ARCHITECTURE  ▸  DDD  ▸  '
+      'SUPABASE  ▸  FIREBASE  ▸  MS SQL  ▸  REST  ▸  WEBSOCKET  ▸  GRAPHQL  ▸  '
+      'GITHUB ACTIONS  ▸  CODEMAGIC  ▸  FASTLANE  ▸  '
+      'REVENUECAT  ▸  SUPERWALL  ▸  ASO  ▸  SEO / GEO  ▸  '
+      'FIGMA  ▸  VS CODE  ▸  ANDROID STUDIO  ▸  XCODE  ▸  ';
 
   @override
   void paint(Canvas canvas, Size size) {

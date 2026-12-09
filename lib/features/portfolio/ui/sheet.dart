@@ -213,17 +213,62 @@ class _TiltState extends State<Tilt> {
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedRotation(
-        turns: _hovered ? 0 : widget.angle / 6.2832,
+      // Transform with a filter quality resamples the rotated layer smoothly,
+      // otherwise rotated edges render stair-stepped
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: _hovered ? 0 : widget.angle),
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
+        builder: (context, angle, child) => Transform.rotate(
+          angle: angle,
+          filterQuality: FilterQuality.medium,
+          child: child,
+        ),
         child: AnimatedScale(
           scale: _hovered ? 1.02 : 1,
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeOut,
+          filterQuality: FilterQuality.medium,
           child: widget.builder(context, _hovered),
         ),
       ),
+    );
+  }
+}
+
+/// On hover the palette rotates: ink goes orange, orange goes blue and
+/// blue goes orange
+Color hoverSwap(SheetColors c, Color color) {
+  if (color == c.safelight) return c.flutterBlue;
+  if (color == c.flutterBlue) return c.safelight;
+  return c.safelight;
+}
+
+/// Rebuilds [builder] with whether the pointer is over it
+class Hoverable extends StatefulWidget {
+  final Widget Function(BuildContext context, bool hovered) builder;
+  final MouseCursor cursor;
+
+  const Hoverable({
+    super.key,
+    required this.builder,
+    this.cursor = MouseCursor.defer,
+  });
+
+  @override
+  State<Hoverable> createState() => _HoverableState();
+}
+
+class _HoverableState extends State<Hoverable> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: widget.cursor,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: widget.builder(context, _hovered),
     );
   }
 }
@@ -235,38 +280,54 @@ class SheetButton extends StatelessWidget {
   final IconData? icon;
   final bool filled;
 
+  /// Label size; the icon and padding scale with it
+  final double fontSize;
+
   const SheetButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
     this.filled = false,
+    this.fontSize = 12,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = context.sheet;
-    final foreground = filled ? c.paper : c.ink;
+
+    return Hoverable(builder: (context, hovered) => _button(c, hovered));
+  }
+
+  Widget _button(SheetColors c, bool hovered) {
+    final base = filled ? c.safelight : c.ink;
+    final tone = hovered ? hoverSwap(c, base) : base;
+    final foreground = filled ? c.paper : tone;
 
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
         foregroundColor: foreground,
-        backgroundColor: filled ? c.safelight : Colors.transparent,
-        side: BorderSide(color: filled ? c.safelight : c.ink, width: 1.5),
+        backgroundColor: filled ? tone : Colors.transparent,
+        side: BorderSide(color: tone, width: 1.5),
         shape: const RoundedRectangleBorder(),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        padding: EdgeInsets.symmetric(
+          horizontal: fontSize * 1.7,
+          vertical: fontSize * 1.5,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          if (icon != null) FaIcon(icon, size: 14, color: foreground),
+          if (icon != null)
+            FaIcon(icon, size: fontSize * 1.2, color: foreground),
           Flexible(
             child: Text(
               label,
               style: SheetType.mono(
                 foreground,
+                size: fontSize,
               ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
@@ -282,6 +343,8 @@ class SheetLink extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final Color? color;
+  final double fontSize;
+  final bool underline;
 
   const SheetLink({
     super.key,
@@ -289,12 +352,22 @@ class SheetLink extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.color,
+    this.fontSize = 12,
+    this.underline = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = this.color ?? context.sheet.ink;
+    final c = context.sheet;
+    final base = color ?? c.ink;
 
+    return Hoverable(
+      cursor: SystemMouseCursors.click,
+      builder: (context, hovered) => _link(hovered ? hoverSwap(c, base) : base),
+    );
+  }
+
+  Widget _link(Color color) {
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -303,11 +376,11 @@ class SheetLink extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 8,
           children: [
-            FaIcon(icon, size: 14, color: color),
+            FaIcon(icon, size: fontSize * 1.2, color: color),
             Text(
               label,
-              style: SheetType.mono(color).copyWith(
-                decoration: TextDecoration.underline,
+              style: SheetType.mono(color, size: fontSize).copyWith(
+                decoration: underline ? TextDecoration.underline : null,
                 decorationColor: color.withValues(alpha: 0.4),
               ),
             ),

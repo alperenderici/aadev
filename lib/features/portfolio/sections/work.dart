@@ -141,6 +141,7 @@ class _ProductFrame extends StatelessWidget {
                 child: Image.asset(
                   work.image,
                   fit: BoxFit.cover,
+                  filterQuality: FilterQuality.high,
                   width: double.infinity,
                   // The editor screenshot is wide; keep its tree in view
                   alignment: isWide ? Alignment.topLeft : Alignment.topCenter,
