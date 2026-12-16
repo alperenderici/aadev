@@ -15,6 +15,7 @@ Ali Alperen Derici specializes in Flutter/Dart app development: MVPs built from 
 - [Caproll](https://caproll.app/): private QR-based photo-sharing platform for weddings and events, available on iOS, Android, and Web.
 - [WellNow](https://wellnowapp.com/): discover and book gyms, yoga, pilates, and spas with one tap. Built as part of [Geo Spor](https://geosportsgroup.com), alongside Fabrika Mensa (industrial tenant management) and Party Wizard (event planning).
 
+- [Parkflick](https://parkflick-9030b.web.app/) ([App Store](https://apps.apple.com/tr/app/parkflick-car-player/id6838597987)): iOS app that plays your own playlists, media libraries and local videos on the CarPlay screen while parked.
 - [Mixory](https://mixory-app.web.app/) ([App Store](https://apps.apple.com/us/app/mixory-multitrack-recorder/id6810612907)): multitrack recorder.
 - [json_studio](https://pub.dev/packages/json_studio): open-source Flutter package for viewing and editing JSON as a tree.
 
