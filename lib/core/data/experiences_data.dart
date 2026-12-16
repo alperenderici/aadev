@@ -155,7 +155,8 @@ class ExperiencesData {
       descriptionKey: 'exp_parkflick_desc',
       screenshot: AssetPaths.parkflickIcon,
       technologies: ['Flutter', 'iOS', 'CarPlay', 'Riverpod', 'Firebase'],
-      isOngoing: true,
+      liveUrl:
+          'https://apps.apple.com/tr/app/parkflick-car-player/id6838597987',
     ),
     ExperienceModel(
       id: 'json_studio',

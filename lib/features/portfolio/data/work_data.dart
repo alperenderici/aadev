@@ -109,6 +109,20 @@ const List<Work> kProducts = [
   ),
 ];
 
+/// The CarPlay video app, shown as a banner of its own
+const Work kParkflick = Work(
+  id: 'parkflick',
+  name: 'Parkflick',
+  image: AssetPaths.parkflickIcon,
+  descriptionKey: 'exp_parkflick_desc',
+  links: [
+    WorkLink.appStore(
+      'https://apps.apple.com/tr/app/parkflick-car-player/id6838597987',
+    ),
+    WorkLink.website('https://parkflick-9030b.web.app/'),
+  ],
+);
+
 /// Apps I worked on at Geo Sports Group
 const List<Work> kClientApps = [
   Work(

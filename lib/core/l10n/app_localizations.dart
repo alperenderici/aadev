@@ -41,7 +41,7 @@ class AppLocalizations {
       'sheet_note_analog': 'for film people',
       'sheet_note_rembetika': 'pitch perfect',
       'sheet_note_json': 'open source ✓',
-      'sheet_note_parkflick': 'still developing…',
+      'sheet_note_parkflick': 'fresh out of the tray!',
       'sheet_note_stage': 'on stage',
       'about_entrepreneur_title': 'Entrepreneurial Mindset',
       'about_entrepreneur_desc':
@@ -258,10 +258,10 @@ class AppLocalizations {
           'A private photo-sharing platform for weddings and special events. Guests scan a QR code and upload photos to a locked gallery that is revealed simultaneously to all participants at a host-chosen moment.',
 
       // json_studio
-      'building_title': 'Currently Building',
+      'parkflick_live': 'Now on the App Store',
       'exp_parkflick_title': 'Parkflick',
       'exp_parkflick_desc':
-          'An iOS app in development to play your own playlists, media libraries and local videos on the CarPlay screen while parked.',
+          'An iOS app that plays your own playlists, media libraries and local videos on the CarPlay screen while parked.',
 
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':
@@ -321,7 +321,7 @@ class AppLocalizations {
       'sheet_note_analog': 'filmciler için',
       'sheet_note_rembetika': 'tam perdesinde',
       'sheet_note_json': 'açık kaynak ✓',
-      'sheet_note_parkflick': 'hâlâ banyoda…',
+      'sheet_note_parkflick': 'banyodan yeni çıktı!',
       'sheet_note_stage': 'sahnede',
       'about_entrepreneur_title': 'Girişimci Bakış',
       'about_entrepreneur_desc':
@@ -540,10 +540,10 @@ class AppLocalizations {
           'Düğün ve özel etkinlikler için gizli fotoğraf paylaşım platformu. Misafirler QR kod okutup galeriye fotoğraf yükler; host\'un belirlediği anda tüm katılımcılara aynı anda açılır.',
 
       // json_studio
-      'building_title': 'Şu An Geliştiriyorum',
+      'parkflick_live': 'Şimdi App Store\'da',
       'exp_parkflick_title': 'Parkflick',
       'exp_parkflick_desc':
-          'Kendi oynatma listelerini, medya kütüphaneni ve yerel videolarını park halindeyken CarPlay ekranında oynatmak için geliştirdiğim iOS uygulaması.',
+          'Kendi oynatma listelerini, medya kütüphaneni ve yerel videolarını park halindeyken CarPlay ekranında oynatan iOS uygulaması.',
 
       'exp_json_studio_title': 'json_studio',
       'exp_json_studio_desc':

@@ -38,7 +38,7 @@ class _Columns extends StatelessWidget {
   }
 }
 
-/// Shipped products, the one still developing, and client apps
+/// Shipped products, Parkflick and client apps
 class WorkSection extends StatelessWidget {
   const WorkSection({super.key});
 
@@ -63,7 +63,7 @@ class WorkSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 80),
-          const _DevelopingTray(),
+          const _ParkflickBanner(),
           const SizedBox(height: 80),
           Text(
             l10n.translate('geo_apps_title'),
@@ -172,58 +172,26 @@ class _ProductFrame extends StatelessWidget {
   }
 }
 
-/// The unreleased app, still coming up in the developer under the safelight
-class _DevelopingTray extends StatefulWidget {
-  const _DevelopingTray();
-
-  @override
-  State<_DevelopingTray> createState() => _DevelopingTrayState();
-}
-
-class _DevelopingTrayState extends State<_DevelopingTray>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 5),
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _controller
-        ..stop()
-        ..value = 1;
-    } else {
-      _controller.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+/// Parkflick, now on the App Store, shown in the red glow of the darkroom
+class _ParkflickBanner extends StatelessWidget {
+  const _ParkflickBanner();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     const red = Color(0xFFFF5A3C);
 
-    final image = FadeTransition(
-      // The latent image fades in and out as the tray rocks
-      opacity: Tween<double>(begin: 0.25, end: 1).animate(_controller),
-      child: Container(
-        width: 150,
-        height: 150,
-        padding: const EdgeInsets.all(8),
-        color: SheetColors.filmInk,
-        child: Image.asset(
-          AssetPaths.parkflickIcon,
-          color: red,
-          colorBlendMode: BlendMode.modulate,
-          semanticLabel: 'Parkflick',
-        ),
+    final image = Container(
+      width: 150,
+      height: 150,
+      padding: const EdgeInsets.all(8),
+      color: SheetColors.filmInk,
+      child: Image.asset(
+        AssetPaths.parkflickIcon,
+        color: red,
+        colorBlendMode: BlendMode.modulate,
+        filterQuality: FilterQuality.high,
+        semanticLabel: 'Parkflick',
       ),
     );
 
@@ -232,7 +200,7 @@ class _DevelopingTrayState extends State<_DevelopingTray>
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '● ${l10n.translate('building_title').toUpperCase()}',
+          '● ${l10n.translate('parkflick_live').toUpperCase()}',
           style: SheetType.mono(red),
         ),
         const SizedBox(height: 10),
@@ -248,7 +216,24 @@ class _DevelopingTrayState extends State<_DevelopingTray>
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 20,
+          children: [
+            for (final link in kParkflick.links)
+              SheetLink(
+                label: link.label,
+                icon: link.icon,
+                color: SheetColors.filmInk,
+                fontSize: 14,
+                onTap: () {
+                  AnalyticsService.logProjectView(kParkflick.id);
+                  openLink(link.url);
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
         PencilNote(l10n.translate('sheet_note_parkflick'), color: red),
       ],
     );
